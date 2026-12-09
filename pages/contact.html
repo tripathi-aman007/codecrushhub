@@ -40,7 +40,8 @@
     .brand b{color:var(--blue)}
     .links{display:flex;gap:26px;font-weight:600;font-size:.97rem}
     .links a:hover,.links a.active{color:var(--blue)}
-    @media(max-width:860px){.links{display:none}.top span:last-child{display:none}}
+    .menu-toggle{display:none;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-weight:700;padding:8px 12px}
+    @media(max-width:1000px){.links{display:none}.menu-toggle{display:inline-flex}.nav.open .links{display:flex;flex:1 0 100%;flex-direction:column;gap:0;padding:8px 0}.nav.open .links a{padding:10px 12px}}
     .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:13px 24px;border-radius:8px;border:0;cursor:pointer;font:inherit;transition:transform .15s,background .15s}
     .btn:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
     .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
@@ -91,13 +92,14 @@
     footer{background:var(--soft);border-top:1px solid var(--line);color:var(--muted);padding:54px 0 30px}
     footer .cols{display:grid;gap:32px;grid-template-columns:2fr 1fr 1fr 1fr}
     footer h4{color:var(--text);margin:0 0 12px}
-    footer a{display:block;padding:3px 0}
+    footer a{display:block;padding:3px 0;overflow-wrap:anywhere}
     footer a:hover{color:var(--blue)}
     footer .brand{color:var(--text);margin-bottom:12px}
     .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:19px;font-size:.88rem}
-    @media(max-width:900px){.links{gap:13px;font-size:.87rem}.contact-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr}}
-    @media(max-width:700px){.links{display:none}.top span:last-child{display:none}.hero{background:var(--soft);padding:52px 0 45px}section{padding:58px 0}.panel{padding:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.cta-band{padding:27px}}
-    @media(max-width:420px){footer .cols{grid-template-columns:1fr}}
+    @media(max-width:900px){.links{gap:13px;font-size:.87rem}.contact-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.hero{background:var(--soft);padding:52px 0 45px}section{padding:58px 0}.panel{padding:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.cta-band{padding:27px}.steps{grid-template-columns:1fr}}
+    @media(max-width:600px){html{scroll-padding-top:calc(132px + env(safe-area-inset-top,0px))}.w{padding-left:18px;padding-right:18px}.nav .w{height:auto;min-height:72px;flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:10px}.nav .btn{flex:1 0 100%;padding:11px 16px;text-align:center}section{padding:54px 0}.contact-grid{gap:26px}.contact-item{grid-template-columns:42px minmax(0,1fr);gap:12px}.ico{width:42px;height:42px}.panel{padding:20px}.form-grid>*{min-width:0}}
+    @media(max-width:420px){.w{padding-left:16px;padding-right:16px}footer .cols{grid-template-columns:1fr}.cta-band{padding:22px}.cta-band .btn{white-space:normal}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
@@ -112,7 +114,8 @@
       <a class="brand" href="../index.html" aria-label="CodeCrush Hub home">
         <img src="../logo.png" alt="CodeCrush Hub logo" /><span>CodeCrush <b>Hub</b></span>
       </a>
-      <nav class="links" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="links" id="primary-nav" aria-label="Main">
         <a href="../index.html#services">Services</a>
         <a href="../index.html#zoho">Zoho</a>
         <a href="../index.html#solutions">Solutions</a>
@@ -248,6 +251,25 @@
   </footer>
 
   <script>
+    document.querySelectorAll(".menu-toggle").forEach(function (toggle) {
+      var header = toggle.closest(".nav");
+      if (!header) return;
+      function setOpen(open) {
+        header.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      header.querySelectorAll(".links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setOpen(false);
+        });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setOpen(false);
+      });
+    });
     document.getElementById("enquiryForm").addEventListener("submit", function (event) {
       event.preventDefault();
       const data = new FormData(this);

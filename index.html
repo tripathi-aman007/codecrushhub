@@ -177,9 +177,34 @@
       .links a:hover {
         color: var(--blue);
       }
-      @media (max-width: 860px) {
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        padding: 8px 12px;
+      }
+      @media (max-width: 1000px) {
         .links {
           display: none;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+        .nav.open .links {
+          display: flex;
+          flex: 1 0 100%;
+          flex-direction: column;
+          gap: 0;
+          padding: 8px 0;
+        }
+        .nav.open .links a {
+          padding: 10px 12px;
         }
       }
       /* hero */
@@ -429,6 +454,7 @@
       footer a {
         display: block;
         padding: 3px 0;
+        overflow-wrap: anywhere;
       }
       footer a:hover {
         color: var(--blue);
@@ -446,6 +472,50 @@
       @media (max-width: 800px) {
         footer .cols {
           grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        html {
+          scroll-padding-top: calc(132px + env(safe-area-inset-top, 0px));
+        }
+        .w {
+          padding-right: 18px;
+          padding-left: 18px;
+        }
+        .nav .w {
+          height: auto;
+          min-height: 72px;
+          flex-wrap: wrap;
+          gap: 8px 12px;
+          padding-top: 10px;
+          padding-bottom: 10px;
+        }
+        .nav .btn {
+          flex: 1 0 100%;
+          padding: 11px 16px;
+          text-align: center;
+        }
+        .hero {
+          padding: 54px 0 58px;
+        }
+        section {
+          padding: 64px 0;
+        }
+        .card,
+        .diag {
+          padding: 22px;
+        }
+      }
+      @media (max-width: 420px) {
+        .w {
+          padding-right: 16px;
+          padding-left: 16px;
+        }
+        footer .cols {
+          grid-template-columns: 1fr;
+        }
+        .tags span {
+          padding: 9px 14px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -470,7 +540,15 @@
             alt="CodeCrush Hub logo"
           /><span>CodeCrush <b>Hub</b></span></a
         >
-        <nav class="links" aria-label="Main">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          Menu
+        </button>
+        <nav class="links" id="primary-nav" aria-label="Main">
           <a href="#services">Services</a><a href="#zoho">Zoho</a
           ><a href="#solutions">Solutions</a><a href="#industries">Industries</a
           ><a href="#process">Process</a
@@ -767,5 +845,26 @@
         <div class="copy">© 2026 CodeCrush Hub. All rights reserved.</div>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll(".menu-toggle").forEach(function (toggle) {
+        var header = toggle.closest(".nav");
+        if (!header) return;
+        function setOpen(open) {
+          header.classList.toggle("open", open);
+          toggle.setAttribute("aria-expanded", String(open));
+        }
+        toggle.addEventListener("click", function () {
+          setOpen(toggle.getAttribute("aria-expanded") !== "true");
+        });
+        header.querySelectorAll(".links a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") setOpen(false);
+        });
+      });
+    </script>
   </body>
 </html>
