@@ -218,6 +218,12 @@
         color: var(--muted);
         max-width: 34em;
       }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
       .badges {
         display: flex;
         gap: 10px;
@@ -498,6 +504,14 @@
         .hero {
           padding: 54px 0 58px;
         }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+          max-width: 24rem;
+        }
+        .hero-actions .btn {
+          text-align: center;
+        }
         section {
           padding: 64px 0;
         }
@@ -576,10 +590,10 @@
               <span>Zoho implementation</span><span>Website building</span
               ><span>4+ years of experience</span>
             </div>
-            <p style="margin-top: 30px">
-              <a class="btn" href="./pages/contact.html">Book a free consultation</a> &nbsp;
+            <div class="hero-actions">
+              <a class="btn" href="./pages/contact.html">Book a free consultation</a>
               <a class="btn ghost" href="#services">See our services</a>
-            </p>
+            </div>
           </div>
         </div>
       </div>

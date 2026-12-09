@@ -224,6 +224,12 @@
         color: var(--muted);
         max-width: 34em;
       }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
       .badges {
         display: flex;
         gap: 10px;
@@ -690,6 +696,14 @@
         .hero {
           padding: 54px 0 58px;
         }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+          max-width: 24rem;
+        }
+        .hero-actions .btn {
+          text-align: center;
+        }
         section {
           padding: 64px 0;
         }
@@ -777,15 +791,14 @@
               We turn tangled operations into systems that work, then stay out
               of your way.
             </p>
-            <p style="margin-top: 30px">
+            <div class="hero-actions">
               <a class="btn" href="contact.html#contact-form"
                 >Book a free consultation</a
               >
-              &nbsp;
               <button class="btn ghost" type="button" data-go="team">
                 Meet the team
               </button>
-            </p>
+            </div>
           </div>
           <div class="logo-card">
             <img
