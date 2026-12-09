@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact CodeCrush Hub | Zoho Solutions & Website Development</title>
+  <meta name="description" content="Contact CodeCrush Hub for Zoho implementation, automation, integrations and website development. Based in Pune, working with businesses worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue:#2540ff; --cyan:#00a3e8; --ink:#070d2e; --bg:#fff;
+      --soft:#f0f4ff; --line:#dbe3f7; --text:#070d2e; --muted:#4f5a85;
+      --card:#fff; color-scheme:light; box-sizing:border-box;
+      padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--blue)}
+    :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .w{max-width:1160px;margin:0 auto;padding:0 22px}
+    h1,h2,h3{line-height:1.12;margin:0;color:var(--text);letter-spacing:-.02em}
+    h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800}
+    h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+    h3{font-size:1.2rem;font-weight:700}
+    p{margin:0}
+    /* header */
+    .top{background:var(--soft);color:var(--muted);border-bottom:1px solid var(--line);font-size:.86rem}
+    .top .w{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+    header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+    body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+    .nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+    .brand img{height:44px;width:auto}
+    .brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:800;font-size:1rem}
+    .brand b{color:var(--blue)}
+    .links{display:flex;gap:26px;font-weight:600;font-size:.97rem}
+    .links a:hover,.links a.active{color:var(--blue)}
+    @media(max-width:860px){.links{display:none}.top span:last-child{display:none}}
+    .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:13px 24px;border-radius:8px;border:0;cursor:pointer;font:inherit;transition:transform .15s,background .15s}
+    .btn:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
+    .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+    .btn.ghost:hover{background:var(--blue);color:#fff}
+    .hero{background:linear-gradient(115deg,var(--soft) 0 58%,transparent 58%);padding:68px 0 58px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-weight:800;font-size:.9rem;margin-bottom:16px}
+    .eyebrow:before{content:"";width:26px;height:3px;background:var(--cyan);border-radius:4px}
+    .lead{margin-top:20px;color:var(--muted);font-size:1.12rem;max-width:44em}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .hero-tags span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:700;font-size:.86rem}
+    section{padding:76px 0}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+    .intro-copy{color:var(--muted);margin-top:15px;max-width:34em}
+    .contact-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:17px}
+    .contact-item{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center}
+    .ico{width:46px;height:46px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:white;font-size:1.15rem;font-weight:800}
+    .contact-item:nth-child(even) .ico{background:var(--cyan)}
+    .contact-item b{display:block;color:var(--blue);font-size:.9rem}
+    .contact-item span,.contact-item a{color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
+    .contact-item a:hover{color:var(--blue)}
+    .panel{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:16px;padding:30px;box-shadow:0 24px 50px -28px rgba(37,64,255,.35)}
+    .panel h2{font-size:1.7rem}
+    .panel .sub{color:var(--muted);font-size:.95rem;margin:9px 0 23px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .field{margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:.95rem}
+    input::placeholder,textarea::placeholder{color:#7a85ad}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+    textarea{min-height:135px;resize:vertical}
+    .form-note{color:var(--muted);font-size:.82rem;margin-top:12px}
+    .panel .btn{width:100%;margin-top:5px}
+    .alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .section-head{max-width:43em;margin-bottom:35px}
+    .section-head p{color:var(--muted);margin-top:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;border-top:4px solid var(--blue)}
+    .step:nth-child(2){border-top-color:var(--cyan)}
+    .step small{color:var(--blue);font-weight:800}
+    .step h3{margin:7px 0 9px}
+    .step p{color:var(--muted);font-size:.95rem}
+    .cta-band{background:var(--blue);color:#fff;border-radius:18px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+    .cta-band h2{color:#fff;font-size:clamp(1.5rem,3vw,2.2rem)}
+    .cta-band p{color:#e2e7ff;margin-top:9px}
+    .cta-band .btn{background:#fff;color:var(--blue);white-space:nowrap}
+    .cta-band .btn:hover{background:var(--ink);color:#fff}
+    footer{background:var(--soft);border-top:1px solid var(--line);color:var(--muted);padding:54px 0 30px}
+    footer .cols{display:grid;gap:32px;grid-template-columns:2fr 1fr 1fr 1fr}
+    footer h4{color:var(--text);margin:0 0 12px}
+    footer a{display:block;padding:3px 0}
+    footer a:hover{color:var(--blue)}
+    footer .brand{color:var(--text);margin-bottom:12px}
+    .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:19px;font-size:.88rem}
+    @media(max-width:900px){.links{gap:13px;font-size:.87rem}.contact-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr}}
+    @media(max-width:700px){.links{display:none}.top span:last-child{display:none}.hero{background:var(--soft);padding:52px 0 45px}section{padding:58px 0}.panel{padding:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.cta-band{padding:27px}}
+    @media(max-width:420px){footer .cols{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="w">
+      <span>Zoho implementation and website building from Pune</span>
+    </div>
+  </div>
+  <header class="nav">
+    <div class="w">
+      <a class="brand" href="../index.html" aria-label="CodeCrush Hub home">
+        <img src="../logo.png" alt="CodeCrush Hub logo" /><span>CodeCrush <b>Hub</b></span>
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#zoho">Zoho</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="../index.html#industries">Industries</a>
+        <a href="../index.html#process">Process</a>
+        <a class="active" href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a class="btn" href="#contact-form">Book a meeting</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="w">
+        <span class="eyebrow">LET'S TALK</span>
+        <h1>Tell us what your business needs.</h1>
+        <p class="lead">Whether you want to implement Zoho, improve an existing setup, connect your tools or build a business website, let's understand your requirements and find the right way forward.</p>
+        <div class="hero-tags">
+          <span>Zoho implementation</span><span>Automation & integrations</span><span>Website development</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="w contact-grid">
+        <div>
+          <span class="eyebrow">CONTACT CODECRUSH HUB</span>
+          <h2>Start with a conversation.</h2>
+          <p class="intro-copy">Share a little about your business and the challenge you're trying to solve. Our team will review your message and get back to you to discuss the next steps.</p>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="ico" aria-hidden="true">@</span>
+              <div><b>Email</b><a href="mailto:codecrushhub@gmail.com">codecrushhub@gmail.com</a></div>
+            </li>
+            <li class="contact-item">
+              <span class="ico" aria-hidden="true">☎</span>
+              <div><b>Phone / WhatsApp</b><a href="https://wa.me/918176060086">+91 81760 60086</a></div>
+            </li>
+            <li class="contact-item">
+              <span class="ico" aria-hidden="true">⌖</span>
+              <div><b>Location</b><span>Pune, Maharashtra, India · Working with clients anywhere</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" id="contact-form">
+          <h2>Send us an enquiry</h2>
+          <p class="sub">Tell us what you have in mind. A few details will help us understand how we can assist.</p>
+          <form id="enquiryForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Your name *</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="company">Company name</label>
+                <input id="company" name="company" type="text" placeholder="Your business name" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="email">Work email *</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" />
+              </div>
+              <div class="field full">
+                <label for="service">What can we help you with? *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Zoho CRM implementation or customization</option>
+                  <option>Zoho Books implementation or automation</option>
+                  <option>Zoho Creator / custom application</option>
+                  <option>Deluge development</option>
+                  <option>API and third-party integration</option>
+                  <option>Website development</option>
+                  <option>Agency / white-label partnership</option>
+                  <option>Other business automation requirement</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="message">Tell us about your requirement *</label>
+                <textarea id="message" name="message" placeholder="What are you trying to achieve? What process or challenge would you like help with?" required></textarea>
+              </div>
+            </div>
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="form-note">This form will open your email application with the enquiry details. You can review and send the email from there.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="w">
+        <div class="section-head">
+          <span class="eyebrow">WHAT HAPPENS NEXT</span>
+          <h2>A straightforward way to get started.</h2>
+          <p>We focus on understanding the business first, so the solution fits the way your team actually works.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><small>01 / DISCOVER</small><h3>We understand your needs</h3><p>We review your current process, tools and the outcome you want to achieve.</p></article>
+          <article class="step"><small>02 / RECOMMEND</small><h3>We suggest a practical approach</h3><p>We outline the right Zoho apps, integrations or website solution for your requirements.</p></article>
+          <article class="step"><small>03 / DELIVER</small><h3>We build and support</h3><p>Once aligned, we implement, test and help your team get comfortable with the solution.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="w">
+        <div class="cta-band">
+          <div><h2>Have a project in mind?</h2><p>Let's discuss how CodeCrush Hub can help your business work smarter.</p></div>
+          <a class="btn" href="mailto:codecrushhub@gmail.com?subject=Enquiry%20for%20CodeCrush%20Hub">Email CodeCrush Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <div class="cols">
+        <div>
+          <a class="brand" href="../index.html"><span class="brand-mark">C</span><span>CodeCrush <b>Hub</b></span></a>
+          <p>Zoho implementation and website building from Pune.</p>
+        </div>
+        <div><h4>Services</h4><a href="../index.html#services">Zoho implementation</a><a href="../index.html#services">Automation</a><a href="../index.html#services">Website building</a><a href="../index.html#services">Training & support</a></div>
+        <div><h4>Explore</h4><a href="../index.html#solutions">Solutions</a><a href="../index.html#industries">Industries</a><a href="../index.html#process">Our process</a><a href="about.html">About us</a></div>
+        <div><h4>Contact</h4><a href="mailto:codecrushhub@gmail.com">codecrushhub@gmail.com</a><a href="tel:+918176060086">+91 81760 60086</a><a href="https://wa.me/918176060086">WhatsApp</a><span>Pune, India</span></div>
+      </div>
+      <div class="copy">© 2026 CodeCrush Hub. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Website enquiry - " + data.get("service"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\n" +
+        "Company: " + (data.get("company") || "Not provided") + "\n" +
+        "Email: " + data.get("email") + "\n" +
+        "Phone: " + (data.get("phone") || "Not provided") + "\n" +
+        "Service: " + data.get("service") + "\n\n" +
+        "Requirement:\n" + data.get("message")
+      );
+      window.location.href = "mailto:codecrushhub@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
