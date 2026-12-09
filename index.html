@@ -181,11 +181,20 @@
         .links {
           display: none;
         }
+        .top span:last-child {
+          display: none;
+        }
       }
       /* hero */
       .hero {
         background: linear-gradient(115deg, var(--soft) 0 58%, transparent 58%);
         padding: 72px 0 80px;
+      }
+      .hero .w {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
       }
       .hero p.lead {
         margin: 22px 0 0;
@@ -207,9 +216,52 @@
         font-weight: 600;
         font-size: 0.9rem;
       }
+      .panel {
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--blue);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 24px 50px -28px rgba(37, 64, 255, 0.35);
+      }
+      .panel h3 {
+        color: var(--text);
+        font-size: 1.4rem;
+      }
+      .panel p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 8px 0 18px;
+      }
+      .panel input,
+      .panel textarea {
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--soft);
+        color: var(--text);
+        font: inherit;
+      }
+      .panel input::placeholder,
+      .panel textarea::placeholder {
+        color: #7a85ad;
+      }
+      .panel .btn {
+        width: 100%;
+        background: var(--blue);
+      }
+      .panel .btn:hover {
+        background: var(--ink);
+      }
       @media (max-width: 900px) {
         .hero {
           background: var(--soft);
+        }
+        .hero .w {
+          grid-template-columns: 1fr;
         }
       }
       /* sections */
@@ -410,7 +462,28 @@
       .stats span {
         color: var(--muted);
       }
-      /* footer */
+      /* contact + footer */
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .contact ul {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: grid;
+        gap: 14px;
+      }
+      .contact li b {
+        display: block;
+        color: var(--blue);
+      }
+      @media (max-width: 900px) {
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
       footer {
         background: var(--soft);
         border-top: 1px solid var(--line);
@@ -459,7 +532,8 @@
   <body>
     <div class="top">
       <div class="w">
-        <span>Zoho implementation and website building from Pune</span>
+        <span>Zoho implementation and website building from Pune</span
+        ><span>codecrushhub@gmail.com · +91 81760 60086</span>
       </div>
     </div>
     <header class="nav">
@@ -472,11 +546,11 @@
         >
         <nav class="links" aria-label="Main">
           <a href="#services">Services</a><a href="#zoho">Zoho</a
-          ><a href="#solutions">Solutions</a><a href="#industries">Industries
-          <a href="./pages/contact.html">Contact</a> <a>Process</a
-          ><a href="./pages/about.html">About</a>
+          ><a href="#solutions">Solutions</a><a href="#industries">Industries</a
+          ><a href="#process">Process</a><a href="#contact">Contact</a>
+          <a href="./pages/about.html">About</a>
         </nav>
-        <a class="btn" href="./pages/contact.html">Book a meeting</a>
+        <a class="btn" href="#contact">Book a meeting</a>
       </div>
     </header>
 
@@ -498,9 +572,35 @@
               ><span>4+ years of experience</span>
             </div>
             <p style="margin-top: 30px">
-              <a class="btn" href="./pages/contact.html">Book a free consultation</a> &nbsp;
+              <a class="btn" href="#contact">Book a free consultation</a> &nbsp;
               <a class="btn ghost" href="#services">See our services</a>
             </p>
+          </div>
+          <div class="panel">
+            <h3>Get a free consultation</h3>
+            <p>Tell us what you need. We reply by email.</p>
+            <form id="quick">
+              <input
+                name="n"
+                placeholder="Your name"
+                aria-label="Your name"
+                required
+              />
+              <input
+                name="e"
+                type="email"
+                placeholder="Work email"
+                aria-label="Work email"
+                required
+              />
+              <textarea
+                name="m"
+                rows="3"
+                placeholder="What do you want to build or fix?"
+                aria-label="Message"
+              ></textarea>
+              <button class="btn" type="submit">Send request</button>
+            </form>
           </div>
         </div>
       </div>
@@ -579,7 +679,7 @@
               place instead of five spreadsheets. We configure the apps, connect
               your website to them and train your team to use them.
             </p>
-            <a class="btn" href="./pages/contact.html">Plan your Zoho setup</a>
+            <a class="btn" href="#contact">Plan your Zoho setup</a>
           </div>
           <div class="diag">
             <div class="layer">
@@ -729,6 +829,60 @@
         </div>
       </section>
 
+      <section id="contact">
+        <div class="w contact">
+          <div>
+            <h2>Ready to make Zoho work for you?</h2>
+            <p style="margin-top: 14px; color: var(--muted)">
+              Book a free consultation. Tell us what you want to achieve and we
+              will suggest a plan.
+            </p>
+            <ul>
+              <li>
+                <b>Email</b
+                ><a href="mailto:codecrushhub@gmail.com"
+                  >codecrushhub@gmail.com</a
+                >
+              </li>
+              <li>
+                <b>Phone</b><a href="tel:+918176060086">+91 81760 60086</a>
+              </li>
+              <li><b>Location</b>Pune, Maharashtra, India</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Book a free consultation</h3>
+            <p>Share a few details and we will get back to you.</p>
+            <form id="full">
+              <input
+                name="n"
+                placeholder="Your name"
+                aria-label="Your name"
+                required
+              />
+              <input
+                name="e"
+                type="email"
+                placeholder="Work email"
+                aria-label="Work email"
+                required
+              />
+              <input
+                name="p"
+                placeholder="Phone (optional)"
+                aria-label="Phone"
+              />
+              <textarea
+                name="m"
+                rows="4"
+                placeholder="Tell us about your project"
+                aria-label="Project details"
+              ></textarea>
+              <button class="btn" type="submit">Send request</button>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -758,11 +912,36 @@
           </div>
           <div>
             <h4>Contact</h4>
-            <a href="./pages/contact.html">Visit our contact page</a>
+            <a href="mailto:codecrushhub@gmail.com">codecrushhub@gmail.com</a
+            ><a href="tel:+918176060086">+91 81760 60086</a
+            ><a href="#contact">Pune, India</a>
           </div>
         </div>
         <div class="copy">© 2026 CodeCrush Hub. All rights reserved.</div>
       </div>
     </footer>
+    <script>
+      function send(f) {
+        f.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var d = new FormData(f);
+          var body =
+            "Name: " +
+            d.get("n") +
+            "\nEmail: " +
+            d.get("e") +
+            (d.get("p") ? "\nPhone: " + d.get("p") : "") +
+            "\n\n" +
+            (d.get("m") || "");
+          location.href =
+            "mailto:codecrushhub@gmail.com?subject=" +
+            encodeURIComponent("Consultation request from " + d.get("n")) +
+            "&body=" +
+            encodeURIComponent(body);
+        });
+      }
+      send(document.getElementById("quick"));
+      send(document.getElementById("full"));
+    </script>
   </body>
 </html>
