@@ -125,11 +125,37 @@
       }
       .top .w {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
         padding-top: 8px;
         padding-bottom: 8px;
-        flex-wrap: wrap;
+      }
+      .top-message {
+        min-width: 0;
+      }
+      .top-contact {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 16px;
+        white-space: nowrap;
+      }
+      .top-contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .top-contact a:hover {
+        color: var(--blue);
+      }
+      .top-contact-icon {
+        color: var(--blue);
+        font-weight: 800;
       }
       header.nav {
         position: sticky;
@@ -443,37 +469,156 @@
       }
       /* footer */
       footer {
-        background: var(--soft);
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        padding: 56px 0 32px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 86% 0%, rgba(0, 163, 232, 0.18), transparent 42%),
+          linear-gradient(135deg, #070d2e, #111b50 72%, #17285c);
+        color: #c4cbea;
+        padding: 64px 0 24px;
+      }
+      footer::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
+      }
+      footer .w {
+        position: relative;
+        z-index: 1;
+      }
+      .footer-promo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 42px;
+        padding: 24px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        background: linear-gradient(110deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+      }
+      .footer-promo-copy {
+        min-width: 0;
+      }
+      .footer-promo-kicker {
+        color: #7ce0ff;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      footer .footer-promo h2 {
+        margin-top: 5px;
+        color: #fff;
+        font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      }
+      .footer-promo p {
+        margin-top: 7px;
+        color: #c4cbea;
+        font-size: 0.94rem;
+      }
+      footer .footer-promo-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        gap: 10px;
+        padding: 12px 17px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--blue);
+        font-weight: 800;
+        white-space: nowrap;
+        transition: transform 0.15s, background 0.15s;
+      }
+      footer .footer-promo-link:hover {
+        transform: translateY(-1px);
+        background: #e7f8ff;
+        color: var(--ink);
       }
       footer .cols {
         display: grid;
-        gap: 32px;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 30px;
+        grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+      }
+      footer .cols > div {
+        min-width: 0;
       }
       footer h4 {
-        color: var(--text);
-        margin: 0 0 12px;
+        color: #fff;
+        margin: 0 0 14px;
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
       }
       footer a {
         display: block;
-        padding: 3px 0;
+        padding: 4px 0;
+        color: #c4cbea;
         overflow-wrap: anywhere;
+        transition: color 0.15s, transform 0.15s;
       }
       footer a:hover {
-        color: var(--blue);
+        color: #fff;
+        transform: translateX(2px);
       }
       footer .brand {
-        color: var(--text);
-        margin-bottom: 12px;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      footer .brand b {
+        color: #7ce0ff;
+      }
+      footer p {
+        max-width: 28em;
+        color: #c4cbea;
+      }
+      .footer-contact {
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.055);
+      }
+      footer .footer-contact a[href^="mailto:"] {
+        font-size: clamp(0.76rem, 1.1vw, 0.9rem);
+        letter-spacing: -0.02em;
+        white-space: nowrap;
       }
       .copy {
-        border-top: 1px solid var(--line);
-        margin-top: 36px;
-        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        margin-top: 32px;
+        padding-top: 18px;
+        color: #aeb9df;
         font-size: 0.88rem;
+      }
+      @media (max-width: 700px) {
+        .top .w {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 4px 12px;
+          text-align: center;
+        }
+        .top-message,
+        .top-contact {
+          flex-basis: 100%;
+          justify-content: center;
+        }
+        .footer-promo {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 22px;
+          margin-bottom: 34px;
+        }
+        footer .footer-promo-link {
+          width: 100%;
+        }
+      }
+      @media (max-width: 380px) {
+        .top-contact {
+          flex-direction: column;
+          gap: 2px;
+        }
       }
       @media (max-width: 800px) {
         footer .cols {
@@ -543,7 +688,11 @@
   <body>
     <div class="top">
       <div class="w">
-        <span>Zoho implementation and website building from Pune</span>
+        <span class="top-message">Zoho implementation and website building from Pune</span>
+        <div class="top-contact" aria-label="Contact details">
+          <a href="mailto:codecrushhub@gmail.com"><span class="top-contact-icon" aria-hidden="true">@</span>codecrushhub@gmail.com</a>
+          <a href="tel:+918176060086"><span class="top-contact-icon" aria-hidden="true">☎</span>+91 81760 60086</a>
+        </div>
       </div>
     </div>
     <header class="nav">
@@ -826,6 +975,14 @@
 
     <footer>
       <div class="w">
+        <div class="footer-promo">
+          <div class="footer-promo-copy">
+            <span class="footer-promo-kicker">LET'S BUILD SOMETHING BETTER</span>
+            <h2>Need a hand with your next project?</h2>
+            <p>Talk to our team about Zoho, automation, or your website.</p>
+          </div>
+          <a class="footer-promo-link" href="./pages/contact.html#contact-form">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="cols">
           <div>
             <a class="brand" href="#top"
@@ -849,10 +1006,11 @@
             <a href="#solutions">Solutions</a
             ><a href="#industries">Industries</a><a href="#process">Process</a>
           </div>
-          <div>
+          <div class="footer-contact">
             <h4>Contact</h4>
             <a href="mailto:codecrushhub@gmail.com">codecrushhub@gmail.com</a
             ><a href="tel:+918176060086">+91 81760 60086</a
+            ><a href="https://wa.me/918176060086">WhatsApp us</a
             ><a href="./pages/contact.html">Pune, India</a>
           </div>
         </div>
