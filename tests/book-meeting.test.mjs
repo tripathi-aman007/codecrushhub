@@ -8,6 +8,7 @@ const environmentKeys = [
   "GOOGLE_CLIENT_SECRET",
   "GOOGLE_REFRESH_TOKEN",
   "GOOGLE_CALENDAR_ID",
+  "GOOGLE_CALENDAR_OWNER_EMAIL",
   "URL",
   "DEPLOY_PRIME_URL",
 ];
@@ -71,15 +72,35 @@ test("creates a 30-minute Google Meet event and invites the attendee and CC part
     if (String(url) === "https://www.googleapis.com/calendar/v3/freeBusy") {
       return mockResponse({ calendars: { primary: { busy: [] } } });
     }
-    return mockResponse({
-      hangoutLink: "https://meet.google.com/abc-defg-hij",
-    });
+    if (String(url).includes("/events?")) {
+      return mockResponse({
+        id: "created-event",
+        conferenceData: { createRequest: { status: { statusCode: "pending" } } },
+      });
+    }
+    if (
+      String(url).includes("/events/created-event") &&
+      options.method !== "PATCH"
+    ) {
+      return mockResponse({
+        id: "created-event",
+        hangoutLink: "https://meet.google.com/abc-defg-hij",
+      });
+    }
+    return mockResponse({});
   };
 
   try {
     const response = await handler(makeEvent(validBooking()));
     const eventRequest = calls.find((call) => call.url.includes("/events?"));
+    const eventLookup = calls.find(
+      (call) =>
+        call.url.includes("/events/created-event") &&
+        call.options.method !== "PATCH",
+    );
+    const inviteUpdate = calls.find((call) => call.options.method === "PATCH");
     const eventBody = JSON.parse(eventRequest.options.body);
+    const updateBody = JSON.parse(inviteUpdate.options.body);
     const start = new Date(eventBody.start.dateTime);
     const end = new Date(eventBody.end.dateTime);
 
@@ -89,9 +110,13 @@ test("creates a 30-minute Google Meet event and invites the attendee and CC part
     assert.deepEqual(eventBody.attendees, [
       { email: "avery@example.com", displayName: "Avery Smith" },
       { email: "teammate@example.com" },
+      { email: "codecrushhub@gmail.com", displayName: "CodeCrush Hub" },
     ]);
     assert.equal(eventBody.conferenceData.createRequest.conferenceSolutionKey.type, "hangoutsMeet");
     assert.match(eventRequest.url, /sendUpdates=all/);
+    assert.ok(eventLookup);
+    assert.match(inviteUpdate.url, /sendUpdates=all/);
+    assert.match(updateBody.description, /https:\/\/meet\.google\.com\/abc-defg-hij/);
   } finally {
     globalThis.fetch = originalFetch;
     restoreEnvironment(previousValues);

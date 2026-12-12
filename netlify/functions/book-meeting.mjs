@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 const meetingDurationMinutes = 30;
 const emailPattern = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const defaultCalendarOwnerEmail = "codecrushhub@gmail.com";
 
 function normalizeOrigin(value) {
   if (!value) return null;
@@ -162,6 +163,20 @@ async function googleApiRequest(url, accessToken, options = {}) {
   return result;
 }
 
+function getMeetLink(event) {
+  return (
+    event.hangoutLink ||
+    event.conferenceData?.entryPoints?.find(
+      (entryPoint) => entryPoint.entryPointType === "video",
+    )?.uri ||
+    null
+  );
+}
+
+function wait(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 export async function handler(event) {
   const requestOrigin = normalizeOrigin(
     event.headers?.origin || event.headers?.Origin,
@@ -264,10 +279,30 @@ export async function handler(event) {
       );
     }
 
-    const attendees = [
-      { email: booking.email, displayName: booking.name },
-      ...booking.ccParticipants.map((email) => ({ email })),
-    ];
+    const ownerEmail = (
+      process.env.GOOGLE_CALENDAR_OWNER_EMAIL || defaultCalendarOwnerEmail
+    ).trim();
+    const attendeesByEmail = new Map([
+      [
+        booking.email.toLowerCase(),
+        { email: booking.email, displayName: booking.name },
+      ],
+      ...booking.ccParticipants.map((email) => [
+        email.toLowerCase(),
+        { email },
+      ]),
+      ...(
+        ownerEmail && emailPattern.test(ownerEmail)
+          ? [
+              [
+                ownerEmail.toLowerCase(),
+                { email: ownerEmail, displayName: "CodeCrush Hub" },
+              ],
+            ]
+          : []
+      ),
+    ]);
+    const attendees = [...attendeesByEmail.values()];
     const createdEvent = await googleApiRequest(
       `https://www.googleapis.com/calendar/v3/calendars/${calendarQuery}/events?conferenceDataVersion=1&sendUpdates=all`,
       accessToken,
@@ -288,19 +323,69 @@ export async function handler(event) {
         }),
       },
     );
-    const meetLink =
-      createdEvent.hangoutLink ||
-      createdEvent.conferenceData?.entryPoints?.find(
-        (entryPoint) => entryPoint.entryPointType === "video",
-      )?.uri ||
-      null;
+    let eventWithConference = createdEvent;
+    let meetLink = getMeetLink(eventWithConference);
+    for (
+      let attempt = 0;
+      !meetLink && createdEvent.id && attempt < 5;
+      attempt += 1
+    ) {
+      if (
+        eventWithConference.conferenceData?.createRequest?.status?.statusCode ===
+        "failure"
+      ) {
+        break;
+      }
+      await wait(500);
+      try {
+        eventWithConference = await googleApiRequest(
+          `https://www.googleapis.com/calendar/v3/calendars/${calendarQuery}/events/${encodeURIComponent(
+            createdEvent.id,
+          )}`,
+          accessToken,
+        );
+      } catch (error) {
+        console.error(
+          "Could not retrieve the Meet link after creating the event:",
+          error,
+        );
+        break;
+      }
+      meetLink = getMeetLink(eventWithConference);
+    }
+
+    let inviteIncludesMeetLink = false;
+    if (meetLink) {
+      try {
+        await googleApiRequest(
+          `https://www.googleapis.com/calendar/v3/calendars/${calendarQuery}/events/${encodeURIComponent(
+            createdEvent.id,
+          )}?conferenceDataVersion=1&sendUpdates=all`,
+          accessToken,
+          {
+            method: "PATCH",
+            body: JSON.stringify({
+              description: `${booking.purpose}\n\nJoin Google Meet: ${meetLink}`,
+            }),
+          },
+        );
+        inviteIncludesMeetLink = true;
+      } catch (error) {
+        console.error(
+          "Could not add the Meet link to the calendar invitation:",
+          error,
+        );
+      }
+    }
 
     return jsonResponse(
       201,
       {
-        message: meetLink
-          ? "Your Google Meet has been booked. The calendar invitation has been sent."
-          : "Your time is booked. Google is preparing your Meet link; check the calendar invitation.",
+        message: inviteIncludesMeetLink
+          ? "Your Google Meet is booked. Updated calendar invitations with the meeting link were sent to you, your CC participants, and CodeCrush Hub."
+          : meetLink
+            ? "Your Google Meet is booked. The link is ready below, but Google could not update the calendar invitations with it."
+            : "Your time is booked, but Google has not generated the Meet link yet. Please contact CodeCrush Hub before booking again.",
         meetLink,
       },
       requestOrigin,

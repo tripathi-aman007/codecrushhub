@@ -46,7 +46,7 @@
             <input id="meeting-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
         </div>
-        <p class="meeting-form-note">A calendar invitation will be sent to you and any CC participants.</p>
+        <p class="meeting-form-note">Calendar invitations will be sent to you, any CC participants, and CodeCrush Hub.</p>
         <button class="btn meeting-form-submit" type="submit">Book Your Slot</button>
       </form>
       <div class="meeting-booking-status" role="status" aria-live="polite" hidden></div>
@@ -136,10 +136,11 @@
         return;
       }
 
+      form.reset();
       form.hidden = true;
       showStatus(
         result.message ||
-          "Your Google Meet has been booked. The calendar invitation has been sent.",
+          "Your Google Meet has been booked. Calendar invitations have been sent.",
         "success",
       );
 
