@@ -351,6 +351,25 @@
         border-color: var(--blue);
         transform: translateY(-3px);
       }
+      .expectations .card {
+        position: relative;
+        border-color: var(--line);
+        box-shadow: 0 8px 18px -14px rgba(7, 13, 46, 0.4);
+      }
+      .expectations .card:hover {
+        border-color: var(--line);
+      }
+      .expectations .grid {
+        row-gap: 48px;
+      }
+      .carry-hand {
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        width: 66px;
+        height: 52px;
+        transform: translateX(-50%);
+      }
       .card p {
         color: var(--muted);
         margin-top: 10px;
@@ -542,7 +561,11 @@
         position: relative;
         overflow: hidden;
         background:
-          radial-gradient(ellipse at 86% 0%, rgba(0, 163, 232, 0.18), transparent 42%),
+          radial-gradient(
+            ellipse at 86% 0%,
+            rgba(0, 163, 232, 0.18),
+            transparent 42%
+          ),
           linear-gradient(135deg, #070d2e, #111b50 72%, #17285c);
         color: #c4cbea;
         padding: 64px 0 24px;
@@ -552,7 +575,13 @@
         position: absolute;
         inset: 0 0 auto;
         height: 3px;
-        background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyan),
+          var(--blue),
+          transparent
+        );
       }
       footer .w {
         position: relative;
@@ -567,7 +596,11 @@
         padding: 24px 28px;
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 18px;
-        background: linear-gradient(110deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+        background: linear-gradient(
+          110deg,
+          rgba(255, 255, 255, 0.09),
+          rgba(255, 255, 255, 0.035)
+        );
       }
       .footer-promo-copy {
         min-width: 0;
@@ -601,7 +634,9 @@
         color: var(--blue);
         font-weight: 800;
         white-space: nowrap;
-        transition: transform 0.15s, background 0.15s;
+        transition:
+          transform 0.15s,
+          background 0.15s;
       }
       footer .footer-promo-link:hover {
         transform: translateY(-1px);
@@ -627,7 +662,9 @@
         padding: 4px 0;
         color: #c4cbea;
         overflow-wrap: anywhere;
-        transition: color 0.15s, transform 0.15s;
+        transition:
+          color 0.15s,
+          transform 0.15s;
       }
       footer a:hover {
         color: #fff;
@@ -746,6 +783,9 @@
         gap: 10px;
       }
       .chipnav button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         font: inherit;
         font-weight: 700;
         background: var(--card);
@@ -754,6 +794,16 @@
         border-radius: 99px;
         padding: 8px 18px;
         cursor: pointer;
+      }
+      .chipnav svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .chipnav button:hover {
         background: var(--blue);
@@ -893,10 +943,18 @@
   <body>
     <div class="top">
       <div class="w">
-        <span class="top-message">Zoho implementation and website building from Pune</span>
+        <span class="top-message"
+          >Zoho implementation and website building from Pune</span
+        >
         <div class="top-contact" aria-label="Contact details">
-          <a href="mailto:codecrushhub@gmail.com"><span class="top-contact-icon" aria-hidden="true">@</span>codecrushhub@gmail.com</a>
-          <a href="tel:+918176060086"><span class="top-contact-icon" aria-hidden="true">☎</span>+91 81760 60086</a>
+          <a href="mailto:codecrushhub@gmail.com"
+            ><span class="top-contact-icon" aria-hidden="true">@</span
+            >codecrushhub@gmail.com</a
+          >
+          <a href="tel:+918176060086"
+            ><span class="top-contact-icon" aria-hidden="true">☎</span>+91 81760
+            60086</a
+          >
         </div>
       </div>
     </div>
@@ -918,12 +976,9 @@
         </button>
         <nav class="links" id="primary-nav" aria-label="Main">
           <a href="../index.html#services">Services</a
-          ><a href="../index.html#zoho">Zoho</a
-          ><a href="../index.html#solutions">Solutions</a
-          ><a href="../index.html#industries">Industries</a
-          ><a href="../index.html#process">Process</a
-          ><a href="about.html" style="color: var(--blue)">About</a
-          ><a href="contact.html">Contact</a>
+          ><a href="../index.html#zoho">Zoho</a>
+          <a href="contact.html">Contact</a>
+          <a href="about.html" style="color: var(--blue)">About</a>
         </nav>
         <a class="btn" href="contact.html#contact-form">Book a meeting</a>
       </div>
@@ -960,7 +1015,7 @@
 
       <div class="stats">
         <div class="w">
-          <div><b>4+ years</b><span>of hands-on experience</span></div>
+          <div><b>6+ years</b><span>of hands-on experience</span></div>
           <div>
             <b>2 services</b><span>Zoho implementation and websites</span>
           </div>
@@ -1022,12 +1077,31 @@
         </div>
       </section>
 
-      <section class="alt">
+      <section class="alt expectations">
         <div class="w">
           <div class="head">
             <h2>What you can expect from us</h2>
             <p>The standards every project is held to.</p>
           </div>
+          <svg aria-hidden="true" focusable="false" style="display: none">
+            <symbol id="carry-hand" viewBox="0 0 64 52">
+              <path
+                d="M20 51V43c0-4-2-7-5-9-3-2-1-6 2-5l7 4V20c0-3 5-3 5 0v13V16c0-3 5-3 5 0v17V17c0-3 5-3 5 0v16V21c0-3 5-3 5 0v17c0 8-5 13-13 13H20Z"
+                fill="#e5f7ff"
+                stroke="#00a3e8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+              />
+              <path
+                d="M29 25v8m5-12v12m5-9v9m-19 12h10"
+                fill="none"
+                stroke="#00a3e8"
+                stroke-linecap="round"
+                stroke-width="2"
+              />
+            </symbol>
+          </svg>
           <div class="grid">
             <div class="card">
               <h3>A clear scope</h3>
@@ -1035,6 +1109,14 @@
                 You know what is being built, and what it costs, before work
                 starts.
               </p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
             <div class="card">
               <h3>Plain language</h3>
@@ -1042,10 +1124,26 @@
                 We explain choices without jargon so you can decide with
                 confidence.
               </p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
             <div class="card">
               <h3>Training included</h3>
               <p>Your team learns the system, so it gets used.</p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
             <div class="card">
               <h3>Support after launch</h3>
@@ -1053,18 +1151,42 @@
                 When something needs fixing or changing, you have someone to
                 call.
               </p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
             <div class="card">
               <h3>Mobile-ready websites</h3>
               <p>
                 Every site we build works well on phones as well as desktops.
               </p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
             <div class="card">
               <h3>Zoho-connected</h3>
               <p>
                 Your website forms and Zoho talk to each other from day one.
               </p>
+              <svg
+                class="carry-hand"
+                viewBox="0 0 64 52"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="#carry-hand"></use>
+              </svg>
             </div>
           </div>
         </div>
@@ -1077,43 +1199,84 @@
             <p>Experienced people, from first call to final delivery.</p>
           </div>
           <div class="chipnav">
-            <button type="button" data-go="d-lead">Leadership</button
-            ><button type="button" data-go="d-cons">Zoho consultants</button
-            ><button type="button" data-go="d-dev">Developers</button>
+            <button type="button" data-go="d-lead">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="8" r="3" />
+                <path d="M4 20v-1a6 6 0 0 1 12 0v1m0-14a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 4.6V20" />
+              </svg>
+              Leadership
+            </button>
+            <button type="button" data-go="d-cons">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="13" rx="2" />
+                <path d="M8 21h8m-4-4v4M7 9h10M7 12h6" />
+              </svg>
+              Zoho Consultants
+            </button>
+            <button type="button" data-go="d-dev">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 13v-2a9 9 0 0 1 18 0v2m-18 0h3v7H5a2 2 0 0 1-2-2v-5Zm18 0h-3v7h1a2 2 0 0 0 2-2v-5Z" />
+              </svg>
+              Developers | Support
+            </button>
           </div>
 
           <h3 class="dept" id="d-lead">Leadership <span>2</span></h3>
           <div class="grid">
             <div class="card person">
-              <div class="av">AB</div>
+              <div class="av">AT</div>
               <div>
-                <h3>Team member name</h3>
-                <small>Founder</small>
+                <h3>Aman Tripathi</h3>
+                <small>Founder | Zoho Consultant & Developer</small>
                 <p>
-                  Replace with a short bio: background, years of experience and
-                  the Zoho apps they know best.
+                  Founder of <b> CodeCrush </b> Hub, driving the company's
+                  vision of making business technology simpler, smarter, and
+                  more accessible. <br />
+                  <br />
+                  With <b> 6+ </b> years of hands-on experience in the Zoho
+                  ecosystem, he specializes in Zoho CRM, Zoho Books, Deluge
+                  development, business process automation, and third-party
+                  integrations. <br />
+                  <br />
+                  Combining technical expertise with a strong understanding of
+                  business processes, he leads the development of practical,
+                  customized Zoho solutions that help businesses eliminate
+                  manual work.
+                  <br /><br />
+                  His focus is on building long-term relationships through
+                  reliable implementation, transparent communication, and
+                  dedicated technical support.
                 </p>
               </div>
             </div>
             <div class="card person">
-              <div class="av">CD</div>
+              <div class="av">AT</div>
               <div>
-                <h3>Team member name</h3>
-                <small>Co-founder</small>
+                <h3>Anuj Tripathi</h3>
+                <small>Co-founder | Senior Solution Architect</small>
                 <p>
-                  Replace with a short bio: background, years of experience and
-                  what they lead at CodeCrush Hub.
+                  He is the <b> Co-founder</b> at CodeCrush Hub, responsible for
+                  shaping technical strategies and delivering scalable
+                  technology solutions. <br /><br />
+                  With <b> 10+ </b> years He focuses on designing efficient
+                  system architectures, understanding complex business
+                  requirements, and translating them into practical,
+                  technology-driven solutions.<br /><br />
+                  With an emphasis on quality, performance, and long-term
+                  scalability, he helps ensure that every solution we build is
+                  reliable, adaptable, and aligned with our clients' business
+                  goals.
                 </p>
               </div>
             </div>
           </div>
 
-          <h3 class="dept" id="d-cons">Zoho consultants <span>2</span></h3>
+          <h3 class="dept" id="d-cons">Zoho Consultants <span>2</span></h3>
           <div class="grid">
             <div class="card person">
-              <div class="av">EF</div>
+              <div class="av">SA</div>
               <div>
-                <h3>Team member name</h3>
+                <h3>Sahil Agarwal</h3>
                 <small>Zoho consultant</small>
                 <p>
                   Replace with a short bio about their Zoho experience and the
@@ -1122,9 +1285,9 @@
               </div>
             </div>
             <div class="card person">
-              <div class="av">GH</div>
+              <div class="av">AT</div>
               <div>
-                <h3>Team member name</h3>
+                <h3>Anshul Tripathi</h3>
                 <small>Zoho consultant</small>
                 <p>
                   Replace with a short bio about their Zoho experience and the
@@ -1134,12 +1297,12 @@
             </div>
           </div>
 
-          <h3 class="dept" id="d-dev">Developers <span>2</span></h3>
+          <h3 class="dept" id="d-dev">Developers | Support <span>2</span></h3>
           <div class="grid">
             <div class="card person">
-              <div class="av">IJ</div>
+              <div class="av">SK</div>
               <div>
-                <h3>Team member name</h3>
+                <h3>Sneha Kakkar</h3>
                 <small>Zoho developer</small>
                 <p>
                   Replace with a short bio covering Deluge, integrations and the
@@ -1148,10 +1311,10 @@
               </div>
             </div>
             <div class="card person">
-              <div class="av">KL</div>
+              <div class="av">JR</div>
               <div>
-                <h3>Team member name</h3>
-                <small>Web developer</small>
+                <h3>Joseph Roy</h3>
+                <small>Web developer | Zoho Developer</small>
                 <p>
                   Replace with a short bio covering the websites they have built
                   and the tools they use.
@@ -1202,11 +1365,15 @@
       <div class="w">
         <div class="footer-promo">
           <div class="footer-promo-copy">
-            <span class="footer-promo-kicker">LET'S BUILD SOMETHING BETTER</span>
+            <span class="footer-promo-kicker"
+              >LET'S BUILD SOMETHING BETTER</span
+            >
             <h2>Need a hand with your next project?</h2>
             <p>Talk to our team about Zoho, automation, or your website.</p>
           </div>
-          <a class="footer-promo-link" href="contact.html#contact-form">Start a conversation <span aria-hidden="true">↗</span></a>
+          <a class="footer-promo-link" href="contact.html#contact-form"
+            >Start a conversation <span aria-hidden="true">↗</span></a
+          >
         </div>
         <div class="cols">
           <div>
@@ -1229,8 +1396,6 @@
           <div>
             <h4>Explore</h4>
             <a href="../index.html#solutions">Solutions</a
-            ><a href="../index.html#industries">Industries</a
-            ><a href="../index.html#process">Process</a
             ><a href="about.html">About us</a>
           </div>
           <div class="footer-contact">

@@ -56,7 +56,8 @@
     .eyebrow:before{content:"";width:26px;height:3px;background:var(--cyan);border-radius:4px}
     .lead{margin-top:20px;color:var(--muted);font-size:1.12rem;max-width:44em}
     .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-    .hero-tags span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:700;font-size:.86rem}
+    .hero-tags span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:700;font-size:.86rem}
+    .hero-tags svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     section{padding:76px 0}
     .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
     .intro-copy{color:var(--muted);margin-top:15px;max-width:34em}
@@ -160,10 +161,7 @@
       <nav class="links" id="primary-nav" aria-label="Main">
         <a href="../index.html#services">Services</a>
         <a href="../index.html#zoho">Zoho</a>
-        <a href="../index.html#solutions">Solutions</a>
-        <a href="../index.html#industries">Industries</a>
-        <a href="../index.html#process">Process</a>
-        <a class="active" href="contact.html">Contact</a>
+        <a class="active" href="contact.html" style="color: var(--blue)">Contact</a>
         <a href="about.html">About</a>
       </nav>
       <a class="btn" href="#contact-form">Book a meeting</a>
@@ -197,7 +195,29 @@
         <h1>Tell us what your business needs.</h1>
         <p class="lead">Whether you want to implement Zoho, improve an existing setup, connect your tools or build a business website, let's understand your requirements and find the right way forward.</p>
         <div class="hero-tags">
-          <span>Zoho implementation</span><span>Automation & integrations</span><span>Website development</span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 8h8M8 12h5m-5 4h8" />
+            </svg>
+            Zoho implementation
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="18" cy="18" r="3" />
+              <path d="m9 11 6-4m-6 6 6 4" />
+            </svg>
+            Automation &amp; integrations
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M8 21h8m-4-4v4M8 9l2 2-2 2m5 0h3" />
+            </svg>
+            Website development
+          </span>
         </div>
       </div>
     </section>
@@ -255,13 +275,16 @@
                 <select id="service" name="service" required>
                   <option value="">Select a service</option>
                   <option>Free Consultation</option>
+                  <option>Hire Us</option>
+                  <option>Agency / white-label partnership</option>
                   <option>Zoho CRM implementation or customization</option>
                   <option>Zoho Books implementation or automation</option>
                   <option>Zoho Creator / custom application</option>
+                  <option>Zoho HRMS</option>
+                  <option>Zoho Desk</option>
                   <option>Deluge development</option>
                   <option>API and third-party integration</option>
                   <option>Website development</option>
-                  <option>Agency / white-label partnership</option>
                   <option>Other business automation requirement</option>
                 </select>
               </div>
