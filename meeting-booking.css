@@ -1,0 +1,133 @@
+.meeting-dialog {
+  width: min(92vw, 620px);
+  max-width: 620px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 28px 80px rgba(7, 13, 46, 0.3);
+}
+.meeting-dialog::backdrop {
+  background: rgba(7, 13, 46, 0.62);
+  backdrop-filter: blur(3px);
+}
+.meeting-dialog-content {
+  position: relative;
+  padding: clamp(24px, 5vw, 38px);
+}
+.meeting-dialog h2 {
+  padding-right: 44px;
+  font-size: clamp(1.65rem, 5vw, 2.1rem);
+}
+.meeting-dialog-intro {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.meeting-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.meeting-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+  margin-top: 22px;
+}
+.meeting-field {
+  min-width: 0;
+  margin-bottom: 14px;
+}
+.meeting-field.full {
+  grid-column: 1 / -1;
+}
+.meeting-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.meeting-field input,
+.meeting-field select,
+.meeting-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.meeting-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.meeting-field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.meeting-form-note {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.meeting-form-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+.meeting-form-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.meeting-booking-status {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.meeting-booking-status.error {
+  color: #b42318;
+}
+.meeting-booking-status.success {
+  color: #087c38;
+}
+.meeting-booking-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--blue);
+  font-weight: 700;
+}
+.meeting-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .meeting-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .meeting-field.full {
+    grid-column: auto;
+  }
+}

@@ -939,12 +939,13 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../meeting-booking.css" />
   </head>
   <body>
     <div class="top">
       <div class="w">
         <span class="top-message"
-          >Zoho implementation and website building from Pune</span
+          > </span
         >
         <div class="top-contact" aria-label="Contact details">
           <a href="mailto:codecrushhub@gmail.com"
@@ -980,7 +981,7 @@
           <a href="contact.html">Contact</a>
           <a href="about.html" style="color: var(--blue)">About</a>
         </nav>
-        <a class="btn" href="contact.html#contact-form">Book a meeting</a>
+        <a class="btn" href="contact.html#contact-form" data-book-meeting aria-haspopup="dialog">Book a meeting</a>
       </div>
     </header>
 
@@ -995,7 +996,7 @@
               of your way.
             </p>
             <div class="hero-actions">
-              <a class="btn" href="contact.html#contact-form"
+              <a class="btn" href="contact.html#contact-form" data-book-meeting aria-haspopup="dialog"
                 >Book a free consultation</a
               >
               <button class="btn ghost" type="button" data-go="team">
@@ -1353,7 +1354,7 @@
                 Tell us what you want to achieve and we will suggest a plan.
               </p>
             </div>
-            <a class="btn" href="contact.html#contact-form"
+            <a class="btn" href="contact.html#contact-form" data-book-meeting aria-haspopup="dialog"
               >Book a free consultation</a
             >
           </div>
@@ -1371,7 +1372,7 @@
             <h2>Need a hand with your next project?</h2>
             <p>Talk to our team about Zoho, automation, or your website.</p>
           </div>
-          <a class="footer-promo-link" href="contact.html#contact-form"
+          <a class="footer-promo-link" href="contact.html#contact-form" data-book-meeting aria-haspopup="dialog"
             >Start a conversation <span aria-hidden="true">↗</span></a
           >
         </div>
@@ -1384,7 +1385,7 @@
                 style="height: 40px"
               /><span>CodeCrush Hub</span></a
             >
-            <p>Zoho implementation and website building from Pune.</p>
+            <p>Zoho Solutions <b>|</b> Website Development</p>
           </div>
           <div>
             <h4>Services</h4>
@@ -1438,5 +1439,6 @@
         });
       });
     </script>
+    <script src="../meeting-booking.js"></script>
   </body>
 </html>

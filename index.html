@@ -369,6 +369,9 @@
         gap: 48px;
         align-items: center;
       }
+      .stack > * {
+        min-width: 0;
+      }
       .diag {
         background: var(--card);
         border: 1px solid var(--line);
@@ -386,6 +389,66 @@
       }
       .layer:last-child {
         margin-bottom: 0;
+      }
+      .layer.edge-layer {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 22px;
+        background: linear-gradient(135deg, #fff, var(--soft));
+        box-shadow: 0 10px 24px -22px rgba(37, 64, 255, 0.55);
+      }
+      .layer-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #e6ecff;
+        color: var(--blue);
+      }
+      .layer-icon svg {
+        width: 25px;
+        height: 25px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .layer-edge-copy {
+        min-width: 0;
+      }
+      .layer.edge-layer small {
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .layer.edge-layer b {
+        display: block;
+        margin-top: 3px;
+        line-height: 1.3;
+      }
+      .layer-points {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .layer-points span {
+        padding: 3px 8px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 0.73rem;
+        font-weight: 700;
+      }
+      .layer-custom .layer-icon {
+        background: #e5f7ff;
+        color: #006b8f;
       }
       .layer small {
         color: var(--muted);
@@ -740,11 +803,12 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="./meeting-booking.css" />
   </head>
   <body>
     <div class="top">
       <div class="w">
-        <span class="top-message">Zoho implementation and website building from Pune</span>
+        <span class="top-message"> </span>
         <div class="top-contact" aria-label="Contact details">
           <a href="mailto:codecrushhub@gmail.com"><span class="top-contact-icon" aria-hidden="true">@</span>Email our team</a>
           <a href="tel:+918176060086"><span class="top-contact-icon" aria-hidden="true">☎</span>Call our team</a>
@@ -772,7 +836,7 @@
           ><a href="./pages/contact.html">Contact</a>
           <a href="./pages/about.html">About</a>
         </nav>
-        <a class="btn" href="./pages/contact.html">Book a meeting</a>
+        <a class="btn" href="./pages/contact.html#contact-form" data-book-meeting aria-haspopup="dialog">Book a meeting</a>
       </div>
     </header>
 
@@ -812,7 +876,7 @@
               </span>
             </div>
             <div class="hero-actions">
-              <a class="btn" href="./pages/contact.html">Book a free consultation</a>
+              <a class="btn" href="./pages/contact.html#contact-form" data-book-meeting aria-haspopup="dialog">Book a free consultation</a>
               <a class="btn ghost" href="#services">See our services</a>
             </div>
           </div>
@@ -946,9 +1010,21 @@
             <a class="btn" href="./pages/contact.html">Plan your Zoho setup</a>
           </div>
           <div class="diag">
-            <div class="layer">
-              <small>Your website</small
-              ><b>Forms, landing pages and customer portals</b>
+            <div class="layer edge-layer">
+              <div class="layer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M3 9h18M8 21h8m-4-3v3" />
+                </svg>
+              </div>
+              <div class="layer-edge-copy">
+                <small>Your website</small>
+                <b>Forms, landing pages and customer portals</b>
+                <div class="layer-points" aria-label="Website capabilities">
+                  <span>Lead capture</span>
+                  <span>Customer access</span>
+                </div>
+              </div>
             </div>
             <div class="layer core">
               <small>The core system</small><b>Zoho One</b>
@@ -1009,9 +1085,24 @@
                 </i>
               </div>
             </div>
-            <div class="layer">
-              <small>Custom layer</small
-              ><b>Automations, integrations and scripts</b>
+            <div class="layer edge-layer layer-custom">
+              <div class="layer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="18" cy="18" r="3" />
+                  <path d="m9 11 6-4m-6 6 6 4" />
+                </svg>
+              </div>
+              <div class="layer-edge-copy">
+                <small>Custom layer</small>
+                <b>Automations, integrations and scripts</b>
+                <div class="layer-points" aria-label="Custom layer capabilities">
+                  <span>Deluge</span>
+                  <span>APIs</span>
+                  <span>Workflows</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1224,7 +1315,7 @@
             <h2>Need a hand with your next project?</h2>
             <p>Talk to our team about Zoho, automation, or your website.</p>
           </div>
-          <a class="footer-promo-link" href="./pages/contact.html#contact-form">Start a conversation <span aria-hidden="true">↗</span></a>
+          <a class="footer-promo-link" href="./pages/contact.html#contact-form" data-book-meeting aria-haspopup="dialog">Start a conversation <span aria-hidden="true">↗</span></a>
         </div>
         <div class="cols">
           <div>
@@ -1235,7 +1326,7 @@
                 style="height: 40px"
               /><span>CodeCrush Hub</span></a
             >
-            <p>Zoho implementation and website building from Pune.</p>
+            <p>Zoho Solutions <b>|</b> Website Development</p>
           </div>
           <div>
             <h4>Services</h4>
@@ -1281,5 +1372,6 @@
         });
       });
     </script>
+    <script src="./meeting-booking.js"></script>
   </body>
 </html>
