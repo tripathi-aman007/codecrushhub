@@ -57,14 +57,32 @@
     .intro-copy{color:var(--muted);margin-top:15px;max-width:34em}
     .contact-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:17px}
     .contact-item{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center}
-    .ico{width:46px;height:46px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:white;font-size:1.15rem;font-weight:800}
-    .contact-item:nth-child(even) .ico{background:var(--cyan)}
+    .ico{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;font-weight:800}
+    .contact-item--email .ico{background:#e9edff;color:#2540ff}
+    .contact-item--phone .ico{background:#e7f7fc;color:#006b8f}
+    .contact-item--whatsapp .ico{background:#e8f7ed;color:#087c38;font-size:.78rem}
+    .contact-item--location .ico{background:#fdecea;color:#b42318}
     .contact-item b{display:block;color:var(--blue);font-size:.9rem}
     .contact-item span,.contact-item a{color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
     .contact-item a:hover{color:var(--blue)}
     .panel{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:16px;padding:30px;box-shadow:0 24px 50px -28px rgba(37,64,255,.35)}
     .panel h2{font-size:1.7rem}
     .panel .sub{color:var(--muted);font-size:.95rem;margin:9px 0 23px}
+    .contact-dialog{width:min(92vw,540px);max-width:540px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:0;border-radius:18px;background:var(--card);color:var(--text);box-shadow:0 28px 80px rgba(7,13,46,.3)}
+    .contact-dialog::backdrop{background:rgba(7,13,46,.62);backdrop-filter:blur(3px)}
+    .contact-dialog-content{position:relative;padding:clamp(24px,5vw,38px)}
+    .contact-dialog-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--text);font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+    .contact-dialog .eyebrow{margin:0 42px 14px 0}
+    .contact-dialog h2{font-size:clamp(1.65rem,5vw,2.1rem);padding-right:16px}
+    .contact-dialog-description{margin-top:12px;color:var(--muted)}
+    .direct-contact-options{display:grid;gap:12px;margin-top:24px}
+    .direct-contact-option{display:flex;align-items:center;gap:14px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--soft);transition:border-color .15s,transform .15s}
+    .direct-contact-option:hover{border-color:var(--blue);transform:translateY(-1px)}
+    .direct-contact-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:var(--blue);color:#fff;font-weight:800}
+    .direct-contact-option:last-child .direct-contact-icon{background:#087c38}
+    .direct-contact-option b,.direct-contact-option small{display:block}
+    .direct-contact-option small{margin-top:2px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+    .contact-dialog-note{margin-top:18px;color:var(--muted);font-size:.88rem}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
     .field{margin-bottom:14px}
     .field.full{grid-column:1/-1}
@@ -128,6 +146,26 @@
     </div>
   </header>
 
+  <dialog class="contact-dialog" id="directContactDialog" aria-labelledby="directContactTitle" aria-describedby="directContactDescription">
+    <div class="contact-dialog-content">
+      <button class="contact-dialog-close" type="button" aria-label="Close contact options" autofocus>&times;</button>
+      <span class="eyebrow">CONTACT US DIRECTLY</span>
+      <h2 id="directContactTitle">No need to fill out the form</h2>
+      <p class="contact-dialog-description" id="directContactDescription">Connect with us directly by email or WhatsApp.</p>
+      <div class="direct-contact-options">
+        <a class="direct-contact-option" href="mailto:codecrushhub@gmail.com">
+          <span class="direct-contact-icon" aria-hidden="true">@</span>
+          <span><b>Email us</b><small>codecrushhub@gmail.com</small></span>
+        </a>
+        <a class="direct-contact-option" href="https://wa.me/918176060086">
+          <span class="direct-contact-icon" aria-hidden="true">☎</span>
+          <span><b>WhatsApp us</b><small>+91 81760 60086</small></span>
+        </a>
+      </div>
+      <p class="contact-dialog-note">Prefer the enquiry form? Close this popup and fill it in below.</p>
+    </div>
+  </dialog>
+
   <main>
     <section class="hero">
       <div class="w">
@@ -148,15 +186,19 @@
           <p class="intro-copy">Share a little about your business and the challenge you're trying to solve. Our team will review your message and get back to you to discuss the next steps.</p>
 
           <ul class="contact-list">
-            <li class="contact-item">
+            <li class="contact-item contact-item--email">
               <span class="ico" aria-hidden="true">@</span>
               <div><b>Email</b><a href="mailto:codecrushhub@gmail.com">codecrushhub@gmail.com</a></div>
             </li>
-            <li class="contact-item">
+            <li class="contact-item contact-item--phone">
               <span class="ico" aria-hidden="true">☎</span>
-              <div><b>Phone / WhatsApp</b><a href="https://wa.me/918176060086">+91 81760 60086</a></div>
+              <div><b>Phone</b><a href="tel:+918176060086">+91 81760 60086</a></div>
             </li>
-            <li class="contact-item">
+            <li class="contact-item contact-item--whatsapp">
+              <span class="ico" aria-hidden="true">WA</span>
+              <div><b>WhatsApp</b><a href="https://wa.me/918176060086">+91 81760 60086</a></div>
+            </li>
+            <li class="contact-item contact-item--location">
               <span class="ico" aria-hidden="true">⌖</span>
               <div><b>Location</b><span>Pune, Maharashtra, India · Working with clients anywhere</span></div>
             </li>
@@ -188,6 +230,7 @@
                 <label for="service">What can we help you with? *</label>
                 <select id="service" name="service" required>
                   <option value="">Select a service</option>
+                  <option>Free Consultation</option>
                   <option>Zoho CRM implementation or customization</option>
                   <option>Zoho Books implementation or automation</option>
                   <option>Zoho Creator / custom application</option>
@@ -204,7 +247,7 @@
               </div>
             </div>
             <button class="btn" type="submit">Send enquiry</button>
-            <p class="form-note">This form will open your email application with the enquiry details. You can review and send the email from there.</p>
+            <p class="form-note">This will open your email app with the enquiry details. Review the message and send it to us from there.</p>
           </form>
         </div>
       </div>
@@ -270,6 +313,20 @@
         if (event.key === "Escape") setOpen(false);
       });
     });
+    const directContactDialog = document.getElementById("directContactDialog");
+    directContactDialog.querySelector(".contact-dialog-close").addEventListener("click", function () {
+      directContactDialog.close();
+    });
+    directContactDialog.addEventListener("click", function (event) {
+      if (event.target === directContactDialog) directContactDialog.close();
+    });
+    directContactDialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        directContactDialog.close();
+      }
+    });
+    directContactDialog.showModal();
     document.getElementById("enquiryForm").addEventListener("submit", function (event) {
       event.preventDefault();
       const data = new FormData(this);
