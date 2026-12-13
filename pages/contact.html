@@ -1,1166 +1,574 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Contact CodeCrush Hub | Zoho Solutions & Website Development</title>
-    <meta
-      name="description"
-      content="Contact CodeCrush Hub for Zoho implementation, automation, integrations and website development. Based in Pune, working with businesses worldwide."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --blue: #2540ff;
-        --cyan: #00a3e8;
-        --ink: #070d2e;
-        --bg: #fff;
-        --soft: #f0f4ff;
-        --line: #dbe3f7;
-        --text: #070d2e;
-        --muted: #4f5a85;
-        --card: #fff;
-        color-scheme: light;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 80px;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font:
-          400 17px/1.6 Manrope,
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          sans-serif;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      a:hover {
-        color: var(--blue);
-      }
-      :focus-visible {
-        outline: 3px solid var(--cyan);
-        outline-offset: 3px;
-      }
-      .w {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 0 22px;
-      }
-      h1,
-      h2,
-      h3 {
-        line-height: 1.12;
-        margin: 0;
-        color: var(--text);
-        letter-spacing: -0.02em;
-      }
-      h1 {
-        font-size: clamp(2.3rem, 5.2vw, 3.9rem);
-        font-weight: 800;
-      }
-      h2 {
-        font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-        font-weight: 800;
-      }
-      h3 {
-        font-size: 1.2rem;
-        font-weight: 700;
-      }
-      p {
-        margin: 0;
-      }
-      /* header */
-      .top {
-        background: var(--soft);
-        color: var(--muted);
-        border-bottom: 1px solid var(--line);
-        font-size: 0.86rem;
-      }
-      .top .w {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding-top: 8px;
-        padding-bottom: 8px;
-      }
-      .top-message {
-        min-width: 0;
-      }
-      .top-contact {
-        display: flex;
-        align-items: center;
-        flex: 0 0 auto;
-        gap: 16px;
-        white-space: nowrap;
-      }
-      .top-contact a {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        color: var(--muted);
-        font-size: 0.82rem;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-      .top-contact a:hover {
-        color: var(--blue);
-      }
-      .top-contact-icon {
-        color: var(--blue);
-        font-weight: 800;
-      }
-      header.nav {
-        position: sticky;
-        top: env(safe-area-inset-top, 0px);
-        z-index: 20;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0 0 auto;
-        height: env(safe-area-inset-top, 0px);
-        background: var(--bg);
-        z-index: 30;
-      }
-      .nav .w {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 72px;
-        gap: 16px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        font-weight: 800;
-        font-size: 1.25rem;
-        letter-spacing: -0.02em;
-      }
-      .brand img {
-        height: 44px;
-        width: auto;
-      }
-      .brand-mark {
-        width: 39px;
-        height: 39px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, var(--blue), var(--cyan));
-        display: grid;
-        place-items: center;
-        color: white;
-        font-weight: 800;
-        font-size: 1rem;
-      }
-      .brand b {
-        color: var(--blue);
-      }
-      .links {
-        display: flex;
-        gap: 26px;
-        font-weight: 600;
-        font-size: 0.97rem;
-      }
-      .links a:hover,
-      .links a.active {
-        color: var(--blue);
-      }
-      .menu-toggle {
-        display: none;
-        align-items: center;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--card);
-        color: var(--text);
-        cursor: pointer;
-        font: inherit;
-        font-weight: 700;
-        padding: 8px 12px;
-      }
-      @media (max-width: 1000px) {
-        .links {
-          display: none;
-        }
-        .menu-toggle {
-          display: inline-flex;
-        }
-        .nav.open .links {
-          display: flex;
-          flex: 1 0 100%;
-          flex-direction: column;
-          gap: 0;
-          padding: 8px 0;
-        }
-        .nav.open .links a {
-          padding: 10px 12px;
-        }
-      }
-      .btn {
-        display: inline-block;
-        background: var(--blue);
-        color: #fff;
-        font-weight: 700;
-        padding: 13px 24px;
-        border-radius: 8px;
-        border: 0;
-        cursor: pointer;
-        font: inherit;
-        transition:
-          transform 0.15s,
-          background 0.15s;
-      }
-      .btn:hover {
-        background: var(--ink);
-        color: #fff;
-        transform: translateY(-1px);
-      }
-      .btn.ghost {
-        background: transparent;
-        color: var(--blue);
-        border: 2px solid var(--blue);
-      }
-      .btn.ghost:hover {
-        background: var(--blue);
-        color: #fff;
-      }
-      .hero {
-        background: linear-gradient(115deg, var(--soft) 0 58%, transparent 58%);
-        padding: 68px 0 58px;
-      }
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        color: var(--blue);
-        font-weight: 800;
-        font-size: 0.9rem;
-        margin-bottom: 16px;
-      }
-      .eyebrow:before {
-        content: "";
-        width: 26px;
-        height: 3px;
-        background: var(--cyan);
-        border-radius: 4px;
-      }
-      .lead {
-        margin-top: 20px;
-        color: var(--muted);
-        font-size: 1.12rem;
-        max-width: 44em;
-      }
-      .hero-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 25px;
-      }
-      .hero-tags span {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-        padding: 6px 13px;
-        font-weight: 700;
-        font-size: 0.86rem;
-      }
-      .hero-tags svg {
-        width: 18px;
-        height: 18px;
-        flex: 0 0 auto;
-        fill: none;
-        stroke: var(--blue);
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      section {
-        padding: 76px 0;
-      }
-      .contact-grid {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 48px;
-        align-items: start;
-      }
-      .intro-copy {
-        color: var(--muted);
-        margin-top: 15px;
-        max-width: 34em;
-      }
-      .contact-list {
-        list-style: none;
-        padding: 0;
-        margin: 30px 0 0;
-        display: grid;
-        gap: 17px;
-      }
-      .contact-item {
-        display: grid;
-        grid-template-columns: 46px 1fr;
-        gap: 14px;
-        align-items: center;
-      }
-      .ico {
-        width: 46px;
-        height: 46px;
-        border-radius: 11px;
-        display: grid;
-        place-items: center;
-        font-size: 1.15rem;
-        font-weight: 800;
-      }
-      .contact-item--email .ico {
-        background: #e9edff;
-        color: #2540ff;
-      }
-      .contact-item--phone .ico {
-        background: #e7f7fc;
-        color: #006b8f;
-      }
-      .contact-item--whatsapp .ico {
-        background: #e8f7ed;
-        color: #087c38;
-        font-size: 0.78rem;
-      }
-      .contact-item--location .ico {
-        background: #fdecea;
-        color: #b42318;
-      }
-      .contact-item b {
-        display: block;
-        color: var(--blue);
-        font-size: 0.9rem;
-      }
-      .contact-item span,
-      .contact-item a {
-        color: var(--muted);
-        font-size: 0.97rem;
-        overflow-wrap: anywhere;
-      }
-      .contact-item a:hover {
-        color: var(--blue);
-      }
-      .panel {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-top: 5px solid var(--blue);
-        border-radius: 16px;
-        padding: 30px;
-        box-shadow: 0 24px 50px -28px rgba(37, 64, 255, 0.35);
-      }
-      .panel h2 {
-        font-size: 1.7rem;
-      }
-      .panel .sub {
-        color: var(--muted);
-        font-size: 0.95rem;
-        margin: 9px 0 23px;
-      }
-      .form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0 14px;
-      }
-      .field {
-        margin-bottom: 14px;
-      }
-      .field.full {
-        grid-column: 1/-1;
-      }
-      label {
-        display: block;
-        font-size: 0.88rem;
-        font-weight: 700;
-        margin-bottom: 6px;
-        color: var(--text);
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background: var(--soft);
-        color: var(--text);
-        font: inherit;
-        font-size: 0.95rem;
-      }
-      input::placeholder,
-      textarea::placeholder {
-        color: #7a85ad;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 2px solid var(--cyan);
-        border-color: var(--cyan);
-      }
-      textarea {
-        min-height: 135px;
-        resize: vertical;
-      }
-      .form-note {
-        color: var(--muted);
-        font-size: 0.82rem;
-        margin-top: 12px;
-      }
-      .panel .btn {
-        width: 100%;
-        margin-top: 5px;
-      }
-      .alt {
-        background: var(--soft);
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-      }
-      .section-head {
-        max-width: 43em;
-        margin-bottom: 35px;
-      }
-      .section-head p {
-        color: var(--muted);
-        margin-top: 13px;
-      }
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-      .step {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 25px;
-        border-top: 4px solid var(--blue);
-      }
-      .step:nth-child(2) {
-        border-top-color: var(--cyan);
-      }
-      .step small {
-        color: var(--blue);
-        font-weight: 800;
-      }
-      .step h3 {
-        margin: 7px 0 9px;
-      }
-      .step p {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-      .cta-band {
-        background: var(--blue);
-        color: #fff;
-        border-radius: 18px;
-        padding: 36px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 22px;
-        flex-wrap: wrap;
-      }
-      .cta-band h2 {
-        color: #fff;
-        font-size: clamp(1.5rem, 3vw, 2.2rem);
-      }
-      .cta-band p {
-        color: #e2e7ff;
-        margin-top: 9px;
-      }
-      .cta-band .btn {
-        background: #fff;
-        color: var(--blue);
-        white-space: nowrap;
-      }
-      .cta-band .btn:hover {
-        background: var(--ink);
-        color: #fff;
-      }
-      footer {
-        position: relative;
-        overflow: hidden;
-        background:
-          radial-gradient(
-            ellipse at 86% 0%,
-            rgba(0, 163, 232, 0.18),
-            transparent 42%
-          ),
-          linear-gradient(135deg, #070d2e, #111b50 72%, #17285c);
-        color: #c4cbea;
-        padding: 64px 0 24px;
-      }
-      footer::before {
-        content: "";
-        position: absolute;
-        inset: 0 0 auto;
-        height: 3px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--cyan),
-          var(--blue),
-          transparent
-        );
-      }
-      footer .w {
-        position: relative;
-        z-index: 1;
-      }
-      .footer-promo {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 42px;
-        padding: 24px 28px;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 18px;
-        background: linear-gradient(
-          110deg,
-          rgba(255, 255, 255, 0.09),
-          rgba(255, 255, 255, 0.035)
-        );
-      }
-      .footer-promo-copy {
-        min-width: 0;
-      }
-      .footer-promo-kicker {
-        color: #7ce0ff;
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-      }
-      footer .footer-promo h2 {
-        margin-top: 5px;
-        color: #fff;
-        font-size: clamp(1.35rem, 2.6vw, 1.8rem);
-      }
-      .footer-promo p {
-        margin-top: 7px;
-        color: #c4cbea;
-        font-size: 0.94rem;
-      }
-      footer .footer-promo-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 auto;
-        gap: 10px;
-        padding: 12px 17px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 10px;
-        background: #fff;
-        color: var(--blue);
-        font-weight: 800;
-        white-space: nowrap;
-        transition:
-          transform 0.15s,
-          background 0.15s;
-      }
-      footer .footer-promo-link:hover {
-        transform: translateY(-1px);
-        background: #e7f8ff;
-        color: var(--ink);
-      }
-      footer .cols {
-        display: grid;
-        gap: 30px;
-        grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
-      }
-      footer .cols > div {
-        min-width: 0;
-      }
-      footer h4 {
-        color: #fff;
-        margin: 0 0 14px;
-        font-size: 0.92rem;
-        letter-spacing: 0.04em;
-      }
-      footer a {
-        display: block;
-        padding: 4px 0;
-        color: #c4cbea;
-        overflow-wrap: anywhere;
-        transition:
-          color 0.15s,
-          transform 0.15s;
-      }
-      footer a:hover {
-        color: #fff;
-        transform: translateX(2px);
-      }
-      footer .brand {
-        color: #fff;
-        margin-bottom: 14px;
-      }
-      footer .brand b {
-        color: #7ce0ff;
-      }
-      footer p {
-        max-width: 28em;
-        color: #c4cbea;
-      }
-      .footer-contact {
-        padding: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.055);
-      }
-      footer .footer-contact a[href^="mailto:"] {
-        font-size: clamp(0.76rem, 1.1vw, 0.9rem);
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-      }
-      .copy {
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        margin-top: 32px;
-        padding-top: 18px;
-        color: #aeb9df;
-        font-size: 0.88rem;
-      }
-      @media (max-width: 900px) {
-        .links {
-          gap: 13px;
-          font-size: 0.87rem;
-        }
-        .contact-grid {
-          grid-template-columns: 1fr;
-          gap: 32px;
-        }
-        .steps {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        footer .cols {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      @media (max-width: 700px) {
-        .top .w {
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 4px 12px;
-          text-align: center;
-        }
-        .top-message,
-        .top-contact {
-          flex-basis: 100%;
-          justify-content: center;
-        }
-        .footer-promo {
-          align-items: flex-start;
-          flex-direction: column;
-          padding: 22px;
-          margin-bottom: 34px;
-        }
-        footer .footer-promo-link {
-          width: 100%;
-        }
-        .hero {
-          background: var(--soft);
-          padding: 52px 0 45px;
-        }
-        section {
-          padding: 58px 0;
-        }
-        .panel {
-          padding: 23px;
-        }
-        .form-grid {
-          grid-template-columns: 1fr;
-        }
-        .field.full {
-          grid-column: auto;
-        }
-        footer .cols {
-          grid-template-columns: 1fr 1fr;
-        }
-        .cta-band {
-          padding: 27px;
-        }
-        .steps {
-          grid-template-columns: 1fr;
-        }
-      }
-      @media (max-width: 600px) {
-        html {
-          scroll-padding-top: calc(132px + env(safe-area-inset-top, 0px));
-        }
-        .w {
-          padding-left: 18px;
-          padding-right: 18px;
-        }
-        .nav .w {
-          height: auto;
-          min-height: 72px;
-          flex-wrap: wrap;
-          gap: 8px 12px;
-          padding-top: 10px;
-          padding-bottom: 10px;
-        }
-        .nav .btn {
-          flex: 1 0 100%;
-          padding: 11px 16px;
-          text-align: center;
-        }
-        section {
-          padding: 54px 0;
-        }
-        .contact-grid {
-          gap: 26px;
-        }
-        .contact-item {
-          grid-template-columns: 42px minmax(0, 1fr);
-          gap: 12px;
-        }
-        .ico {
-          width: 42px;
-          height: 42px;
-        }
-        .panel {
-          padding: 20px;
-        }
-        .form-grid > * {
-          min-width: 0;
-        }
-      }
-      @media (max-width: 420px) {
-        .w {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
-        footer .cols {
-          grid-template-columns: 1fr;
-        }
-        .cta-band {
-          padding: 22px;
-        }
-        .cta-band .btn {
-          white-space: normal;
-        }
-      }
-      @media (max-width: 380px) {
-        .top-contact {
-          flex-direction: column;
-          gap: 2px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="top">
-      <div class="w">
-        <span class="top-message"> </span>
-        <div class="top-contact" aria-label="Contact details">
-          <a href="mailto:codecrushhub@gmail.com"
-            ><span class="top-contact-icon" aria-hidden="true">@</span>Email our
-            team</a
-          >
-          <a href="tel:+918176060086"
-            ><span class="top-contact-icon" aria-hidden="true">☎</span>Call our
-            team</a
-          >
-        </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact CodeCrush Hub | Zoho Solutions & Website Development</title>
+  <meta name="description" content="Contact CodeCrush Hub for Zoho implementation, automation, integrations and website development. Based in Pune, working with businesses worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue:#2540ff; --cyan:#00a3e8; --ink:#070d2e; --bg:#fff;
+      --soft:#f0f4ff; --line:#dbe3f7; --text:#070d2e; --muted:#4f5a85;
+      --card:#fff; color-scheme:light; box-sizing:border-box;
+      padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--blue)}
+    :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .w{max-width:1160px;margin:0 auto;padding:0 22px}
+    h1,h2,h3{line-height:1.12;margin:0;color:var(--text);letter-spacing:-.02em}
+    h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800}
+    h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+    h3{font-size:1.2rem;font-weight:700}
+    p{margin:0}
+    /* header */
+    .top{background:var(--soft);color:var(--muted);border-bottom:1px solid var(--line);font-size:.86rem}
+    .top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+    .top-message{min-width:0}
+    .top-contact{display:flex;align-items:center;flex:0 0 auto;gap:16px;white-space:nowrap}
+    .top-contact a{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
+    .top-contact a:hover{color:var(--blue)}
+    .top-contact-icon{color:var(--blue);font-weight:800}
+    header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+    body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+    .nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+    .brand img{height:44px;width:auto}
+    .brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:800;font-size:1rem}
+    .brand b{color:var(--blue)}
+    .links{display:flex;gap:26px;font-weight:600;font-size:.97rem}
+    .links a:hover,.links a.active{color:var(--blue)}
+    .menu-toggle{display:none;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-weight:700;padding:8px 12px}
+    @media(max-width:1000px){.links{display:none}.menu-toggle{display:inline-flex}.nav.open .links{display:flex;flex:1 0 100%;flex-direction:column;gap:0;padding:8px 0}.nav.open .links a{padding:10px 12px}}
+    .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:13px 24px;border-radius:8px;border:0;cursor:pointer;font:inherit;transition:transform .15s,background .15s}
+    .btn:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
+    .btn:disabled{opacity:.65;cursor:wait;transform:none}
+    .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+    .btn.ghost:hover{background:var(--blue);color:#fff}
+    .hero{background:linear-gradient(115deg,var(--soft) 0 58%,transparent 58%);padding:68px 0 58px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-weight:800;font-size:.9rem;margin-bottom:16px}
+    .eyebrow:before{content:"";width:26px;height:3px;background:var(--cyan);border-radius:4px}
+    .lead{margin-top:20px;color:var(--muted);font-size:1.12rem;max-width:44em}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .hero-tags span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:700;font-size:.86rem}
+    .hero-tags svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    section{padding:76px 0}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+    .intro-copy{color:var(--muted);margin-top:15px;max-width:34em}
+    .contact-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:17px}
+    .contact-item{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center}
+    .ico{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;font-weight:800}
+    .contact-item--email .ico{background:#e9edff;color:#2540ff}
+    .contact-item--phone .ico{background:#e7f7fc;color:#006b8f}
+    .contact-item--whatsapp .ico{background:#e8f7ed;color:#087c38;font-size:.78rem}
+    .contact-item--location .ico{background:#fdecea;color:#b42318}
+    .contact-item b{display:block;color:var(--blue);font-size:.9rem}
+    .contact-item span,.contact-item a{color:var(--muted);font-size:.97rem;overflow-wrap:anywhere}
+    .contact-item a:hover{color:var(--blue)}
+    .panel{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:16px;padding:30px;box-shadow:0 24px 50px -28px rgba(37,64,255,.35)}
+    .panel h2{font-size:1.7rem}
+    .panel .sub{color:var(--muted);font-size:.95rem;margin:9px 0 23px}
+    .contact-dialog{width:min(92vw,540px);max-width:540px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:0;border-radius:18px;background:var(--card);color:var(--text);box-shadow:0 28px 80px rgba(7,13,46,.3)}
+    .contact-dialog::backdrop{background:rgba(7,13,46,.62);backdrop-filter:blur(3px)}
+    .contact-dialog-content{position:relative;padding:clamp(24px,5vw,38px)}
+    .contact-dialog-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--text);font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+    .contact-dialog .eyebrow{margin:0 42px 14px 0}
+    .contact-dialog h2{font-size:clamp(1.65rem,5vw,2.1rem);padding-right:16px}
+    .contact-dialog-description{margin-top:12px;color:var(--muted)}
+    .direct-contact-options{display:grid;gap:12px;margin-top:24px}
+    .direct-contact-option{display:flex;align-items:center;gap:14px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--soft);transition:border-color .15s,transform .15s}
+    .direct-contact-option:hover{border-color:var(--blue);transform:translateY(-1px)}
+    .direct-contact-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:var(--blue);color:#fff;font-weight:800}
+    .direct-contact-option:last-child .direct-contact-icon{background:#087c38}
+    .direct-contact-option b,.direct-contact-option small{display:block}
+    .direct-contact-option small{margin-top:2px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+    .contact-dialog-note{margin-top:18px;color:var(--muted);font-size:.88rem}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .field{margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px;color:var(--text)}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:.95rem}
+    input::placeholder,textarea::placeholder{color:#7a85ad}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+    textarea{min-height:135px;resize:vertical}
+    .form-note{color:var(--muted);font-size:.82rem;margin-top:12px}
+    .panel .btn{width:100%;margin-top:5px}
+    /* booking dialog */
+    .booking-form{margin-top:22px}
+    .booking-form .field small{display:block;color:var(--muted);font-size:.8rem;margin-top:5px}
+    .booking-form textarea{min-height:90px}
+    .booking-form .btn{width:100%;margin-top:4px}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+    .bk-status{min-height:1.4em;margin-top:12px;font-size:.92rem;font-weight:600;color:var(--muted)}
+    .bk-status.ok{color:#087c38}
+    .bk-status.err{color:#b42318}
+    .bk-status a{color:var(--blue);text-decoration:underline}
+    .alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .section-head{max-width:43em;margin-bottom:35px}
+    .section-head p{color:var(--muted);margin-top:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;border-top:4px solid var(--blue)}
+    .step:nth-child(2){border-top-color:var(--cyan)}
+    .step small{color:var(--blue);font-weight:800}
+    .step h3{margin:7px 0 9px}
+    .step p{color:var(--muted);font-size:.95rem}
+    .cta-band{background:var(--blue);color:#fff;border-radius:18px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+    .cta-band h2{color:#fff;font-size:clamp(1.5rem,3vw,2.2rem)}
+    .cta-band p{color:#e2e7ff;margin-top:9px}
+    .cta-band .btn{background:#fff;color:var(--blue);white-space:nowrap}
+    .cta-band .btn:hover{background:var(--ink);color:#fff}
+    footer{position:relative;overflow:hidden;background:radial-gradient(ellipse at 86% 0%,rgba(0,163,232,.18),transparent 42%),linear-gradient(135deg,#070d2e,#111b50 72%,#17285c);color:#c4cbea;padding:64px 0 24px}
+    footer::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)}
+    footer .w{position:relative;z-index:1}
+    .footer-promo{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:42px;padding:24px 28px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+    .footer-promo-copy{min-width:0}
+    .footer-promo-kicker{color:#7ce0ff;font-size:.76rem;font-weight:800;letter-spacing:.1em}
+    footer .footer-promo h2{margin-top:5px;color:#fff;font-size:clamp(1.35rem,2.6vw,1.8rem)}
+    .footer-promo p{margin-top:7px;color:#c4cbea;font-size:.94rem}
+    footer .footer-promo-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:10px;padding:12px 17px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:#fff;color:var(--blue);font-weight:800;white-space:nowrap;transition:transform .15s,background .15s}
+    footer .footer-promo-link:hover{transform:translateY(-1px);background:#e7f8ff;color:var(--ink)}
+    footer .cols{display:grid;gap:30px;grid-template-columns:1.65fr repeat(3,minmax(0,1fr))}
+    footer .cols>div{min-width:0}
+    footer h4{color:#fff;margin:0 0 14px;font-size:.92rem;letter-spacing:.04em}
+    footer a{display:block;padding:4px 0;color:#c4cbea;overflow-wrap:anywhere;transition:color .15s,transform .15s}
+    footer a:hover{color:#fff;transform:translateX(2px)}
+    footer .brand{color:#fff;margin-bottom:14px}
+    footer .brand b{color:#7ce0ff}
+    footer p{max-width:28em;color:#c4cbea}
+    .footer-contact{padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.055)}
+    footer .footer-contact a[href^="mailto:"]{font-size:clamp(.76rem,1.1vw,.9rem);letter-spacing:-.02em;white-space:nowrap}
+    .copy{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-top:18px;color:#aeb9df;font-size:.88rem}
+    @media(max-width:900px){.links{gap:13px;font-size:.87rem}.contact-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.top .w{flex-wrap:wrap;justify-content:center;gap:4px 12px;text-align:center}.top-message,.top-contact{flex-basis:100%;justify-content:center}.footer-promo{align-items:flex-start;flex-direction:column;padding:22px;margin-bottom:34px}footer .footer-promo-link{width:100%}.hero{background:var(--soft);padding:52px 0 45px}section{padding:58px 0}.panel{padding:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.cta-band{padding:27px}.steps{grid-template-columns:1fr}}
+    @media(max-width:600px){html{scroll-padding-top:calc(132px + env(safe-area-inset-top,0px))}.w{padding-left:18px;padding-right:18px}.nav .w{height:auto;min-height:72px;flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:10px}.nav .btn{flex:1 0 100%;padding:11px 16px;text-align:center}section{padding:54px 0}.contact-grid{gap:26px}.contact-item{grid-template-columns:42px minmax(0,1fr);gap:12px}.ico{width:42px;height:42px}.panel{padding:20px}.form-grid>*{min-width:0}}
+    @media(max-width:420px){.w{padding-left:16px;padding-right:16px}footer .cols{grid-template-columns:1fr}.cta-band{padding:22px}.cta-band .btn{white-space:normal}}
+    @media(max-width:380px){.top-contact{flex-direction:column;gap:2px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="w">
+      <span class="top-message"> </span>
+      <div class="top-contact" aria-label="Contact details">
+        <a href="mailto:codecrushhub@gmail.com"><span class="top-contact-icon" aria-hidden="true">@</span>Email our team</a>
+        <a href="tel:+918176060086"><span class="top-contact-icon" aria-hidden="true">☎</span>Call our team</a>
       </div>
     </div>
-    <header class="nav">
-      <div class="w">
-        <a class="brand" href="../index.html" aria-label="CodeCrush Hub home">
-          <img src="../logo.png" alt="CodeCrush Hub logo" /><span
-            >CodeCrush <b>Hub</b></span
-          >
+  </div>
+  <header class="nav">
+    <div class="w">
+      <a class="brand" href="../index.html" aria-label="CodeCrush Hub home">
+        <img src="../logo.png" alt="CodeCrush Hub logo" /><span>CodeCrush <b>Hub</b></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="links" id="primary-nav" aria-label="Main">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#zoho">Zoho</a>
+        <a class="active" href="contact.html" style="color: var(--blue)">Contact</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a class="btn" href="#contact-form" data-open-booking>Book a meeting</a>
+    </div>
+  </header>
+
+  <dialog class="contact-dialog" id="directContactDialog" aria-labelledby="directContactTitle" aria-describedby="directContactDescription">
+    <div class="contact-dialog-content">
+      <button class="contact-dialog-close" type="button" aria-label="Close contact options" autofocus>&times;</button>
+      <span class="eyebrow">CONTACT US DIRECTLY</span>
+      <h2 id="directContactTitle">No need to fill out the form</h2>
+      <p class="contact-dialog-description" id="directContactDescription">Connect with us directly by email or WhatsApp.</p>
+      <div class="direct-contact-options">
+        <a class="direct-contact-option" href="mailto:codecrushhub@gmail.com">
+          <span class="direct-contact-icon" aria-hidden="true">@</span>
+          <span><b>Email our team</b><small>Opens your email app</small></span>
         </a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-        >
-          Menu
-        </button>
-        <nav class="links" id="primary-nav" aria-label="Main">
-          <a href="../index.html#services">Services</a>
-          <a href="../index.html#zoho">Zoho</a>
-          <a class="active" href="contact.html" style="color: var(--blue)"
-            >Contact</a
-          >
-          <a href="about.html">About</a>
-        </nav>
-        <a
-          class="btn"
-          href="https://calendar.app.google/y18f6RYBSzf3QCDy7"
-          >Book a meeting</a
-        >
+        <a class="direct-contact-option" href="https://wa.me/918176060086">
+          <span class="direct-contact-icon" aria-hidden="true">☎</span>
+          <span><b>WhatsApp our team</b><small>Message us directly</small></span>
+        </a>
       </div>
-    </header>
+      <p class="contact-dialog-note">Prefer the enquiry form? Close this popup and fill it in below.</p>
+    </div>
+  </dialog>
 
-    <main>
-      <section class="hero">
-        <div class="w">
-          <span class="eyebrow">LET'S TALK</span>
-          <h1>Tell us what your business needs.</h1>
-          <p class="lead">
-            Whether you want to implement Zoho, improve an existing setup,
-            connect your tools or build a business website, let's understand
-            your requirements and find the right way forward.
-          </p>
-          <div class="hero-tags">
-            <span>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <rect x="4" y="3" width="16" height="18" rx="2" />
-                <path d="M8 8h8M8 12h5m-5 4h8" />
-              </svg>
-              Zoho implementation
-            </span>
-            <span>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="6" r="3" />
-                <circle cx="18" cy="18" r="3" />
-                <path d="m9 11 6-4m-6 6 6 4" />
-              </svg>
-              Automation &amp; integrations
-            </span>
-            <span>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <rect x="3" y="4" width="18" height="13" rx="2" />
-                <path d="M8 21h8m-4-4v4M8 9l2 2-2 2m5 0h3" />
-              </svg>
-              Website development
-            </span>
-          </div>
+  <!-- Booking popup -->
+  <dialog class="contact-dialog" id="bookingDialog" aria-labelledby="bookingTitle" aria-describedby="bookingDescription">
+    <div class="contact-dialog-content">
+      <button class="contact-dialog-close" type="button" aria-label="Close booking form" data-close-booking>&times;</button>
+      <span class="eyebrow">BOOK A MEETING</span>
+      <h2 id="bookingTitle">Pick a time that suits you</h2>
+      <p class="contact-dialog-description" id="bookingDescription">You'll receive a Google Meet invite by email as soon as your slot is booked.</p>
+
+      <form class="booking-form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bk-name">Your name *</label>
+          <input id="bk-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
         </div>
-      </section>
-
-      <section>
-        <div class="w contact-grid">
-          <div>
-            <span class="eyebrow">CONTACT CODECRUSH HUB</span>
-            <h2>Start with a conversation.</h2>
-            <p class="intro-copy">
-              Share a little about your business and the challenge you're trying
-              to solve. Our team will review your message and get back to you to
-              discuss the next steps.
-            </p>
-
-            <ul class="contact-list">
-              <li class="contact-item contact-item--email">
-                <span class="ico" aria-hidden="true">@</span>
-                <div>
-                  <b>Email</b
-                  ><a href="mailto:codecrushhub@gmail.com">Email our team</a>
-                </div>
-              </li>
-              <li class="contact-item contact-item--phone">
-                <span class="ico" aria-hidden="true">☎</span>
-                <div>
-                  <b>Phone</b><a href="tel:+918176060086">Call our team</a>
-                </div>
-              </li>
-              <li class="contact-item contact-item--whatsapp">
-                <span class="ico" aria-hidden="true">WA</span>
-                <div>
-                  <b>WhatsApp</b
-                  ><a href="https://wa.me/918176060086">Message our team</a>
-                </div>
-              </li>
-              <li class="contact-item contact-item--location">
-                <span class="ico" aria-hidden="true">⌖</span>
-                <div>
-                  <b>Location</b
-                  ><span
-                    >Pune, Maharashtra, India · Working with clients
-                    anywhere</span
-                  >
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="panel" id="contact-form">
-            <h2>Send us an enquiry</h2>
-            <p class="sub">
-              Tell us what you have in mind. A few details will help us
-              understand how we can assist.
-            </p>
-            <form id="enquiryForm">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="name">Your name *</label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    placeholder="Enter your name"
-                    autocomplete="name"
-                    required
-                  />
-                </div>
-                <div class="field">
-                  <label for="company">Company name</label>
-                  <input
-                    id="company"
-                    name="company"
-                    type="text"
-                    placeholder="Your business name"
-                    autocomplete="organization"
-                  />
-                </div>
-                <div class="field">
-                  <label for="email">Work email *</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="you@company.com"
-                    autocomplete="email"
-                    required
-                  />
-                </div>
-                <div class="field">
-                  <label for="phone">Phone number</label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+91 ..."
-                    autocomplete="tel"
-                  />
-                </div>
-                <div class="field full">
-                  <label for="service">What can we help you with? *</label>
-                  <select id="service" name="service" required>
-                    <option value="">Select a service</option>
-                    <option>Free Consultation</option>
-                    <option>Hire Us</option>
-                    <option>Agency / white-label partnership</option>
-                    <option>Zoho CRM implementation or customization</option>
-                    <option>Zoho Books implementation or automation</option>
-                    <option>Zoho Creator / custom application</option>
-                    <option>Zoho HRMS</option>
-                    <option>Zoho Desk</option>
-                    <option>Deluge development</option>
-                    <option>API and third-party integration</option>
-                    <option>Website development</option>
-                    <option>Other business automation requirement</option>
-                  </select>
-                </div>
-                <div class="field full">
-                  <label for="message">Tell us about your requirement *</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    placeholder="What are you trying to achieve? What process or challenge would you like help with?"
-                    required
-                  ></textarea>
-                </div>
-              </div>
-              <button class="btn" type="submit">Send enquiry</button>
-              <p class="form-note">
-                This will open your email app with the enquiry details. Review
-                the message and send it to us from there.
-              </p>
-            </form>
-          </div>
+        <div class="field">
+          <label for="bk-email">Your email *</label>
+          <input id="bk-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
         </div>
-      </section>
-
-      <section class="alt">
-        <div class="w">
-          <div class="section-head">
-            <span class="eyebrow">WHAT HAPPENS NEXT</span>
-            <h2>A straightforward way to get started.</h2>
-            <p>
-              We focus on understanding the business first, so the solution fits
-              the way your team actually works.
-            </p>
-          </div>
-          <div class="steps">
-            <article class="step">
-              <small>01 / DISCOVER</small>
-              <h3>We understand your needs</h3>
-              <p>
-                We review your current process, tools and the outcome you want
-                to achieve.
-              </p>
-            </article>
-            <article class="step">
-              <small>02 / RECOMMEND</small>
-              <h3>We suggest a practical approach</h3>
-              <p>
-                We outline the right Zoho apps, integrations or website solution
-                for your requirements.
-              </p>
-            </article>
-            <article class="step">
-              <small>03 / DELIVER</small>
-              <h3>We build and support</h3>
-              <p>
-                Once aligned, we implement, test and help your team get
-                comfortable with the solution.
-              </p>
-            </article>
-          </div>
+        <div class="field">
+          <label for="bk-start">Date &amp; time *</label>
+          <input id="bk-start" name="start" type="datetime-local" required />
+          <small id="bk-tz"></small>
         </div>
-      </section>
-
-      <section>
-        <div class="w">
-          <div class="cta-band">
-            <div>
-              <h2>Have a project in mind?</h2>
-              <p>
-                Let's discuss how CodeCrush Hub can help your business work
-                smarter.
-              </p>
-            </div>
-            <a
-              class="btn"
-              href="mailto:codecrushhub@gmail.com?subject=Enquiry%20for%20CodeCrush%20Hub"
-              >Email our team</a
-            >
-          </div>
+        <div class="field">
+          <label for="bk-cc">CC participants</label>
+          <input id="bk-cc" name="cc" type="text" placeholder="a@company.com, b@company.com" autocomplete="off" />
+          <small>Separate multiple email addresses with commas.</small>
         </div>
-      </section>
-    </main>
+        <div class="field">
+          <label for="bk-provider">Provider</label>
+          <select id="bk-provider" name="provider">
+            <option>Google Meet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bk-purpose">Purpose of the meeting *</label>
+          <textarea id="bk-purpose" name="purpose" placeholder="What would you like to discuss?" required></textarea>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit" id="bk-submit">Book your slot</button>
+        <p class="bk-status" id="bk-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
 
-    <footer>
+  <main>
+    <section class="hero">
       <div class="w">
-        <div class="footer-promo">
-          <div class="footer-promo-copy">
-            <span class="footer-promo-kicker"
-              >LET'S BUILD SOMETHING BETTER</span
-            >
-            <h2>Need a hand with your next project?</h2>
-            <p>Talk to our team about Zoho, automation, or your website.</p>
-          </div>
-          <a
-            class="footer-promo-link"
-            href="https://calendar.app.google/y18f6RYBSzf3QCDy7"
-            >Start a conversation <span aria-hidden="true">↗</span></a
-          >
+        <span class="eyebrow">LET'S TALK</span>
+        <h1>Tell us what your business needs.</h1>
+        <p class="lead">Whether you want to implement Zoho, improve an existing setup, connect your tools or build a business website, let's understand your requirements and find the right way forward.</p>
+        <div class="hero-tags">
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 8h8M8 12h5m-5 4h8" />
+            </svg>
+            Zoho implementation
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="18" cy="18" r="3" />
+              <path d="m9 11 6-4m-6 6 6 4" />
+            </svg>
+            Automation &amp; integrations
+          </span>
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M8 21h8m-4-4v4M8 9l2 2-2 2m5 0h3" />
+            </svg>
+            Website development
+          </span>
         </div>
-        <div class="cols">
-          <div>
-            <a class="brand" href="../index.html"
-              ><span class="brand-mark">C</span
-              ><span>CodeCrush <b>Hub</b></span></a
-            >
-            <p>Zoho Solutions <b>|</b> Website Development</p>
-          </div>
-          <div>
-            <h4>Services</h4>
-            <a href="../index.html#services">Zoho implementation</a
-            ><a href="../index.html#services">Automation</a
-            ><a href="../index.html#services">Website building</a
-            ><a href="../index.html#services">Training & support</a>
-          </div>
-          <div>
-            <h4>Explore</h4>
-            <a href="../index.html#solutions">Solutions</a
-            ><a href="../index.html#industries">Industries</a
-            ><a href="../index.html#process">Our process</a
-            ><a href="about.html">About us</a>
-          </div>
-          <div class="footer-contact">
-            <h4>Contact</h4>
-            <a href="mailto:codecrushhub@gmail.com">Email our team</a
-            ><a href="tel:+918176060086">Call our team</a
-            ><a href="https://wa.me/918176060086">WhatsApp our team</a
-            ><span>Pune, India</span>
-          </div>
-        </div>
-        <div class="copy">© 2026 CodeCrush Hub. All rights reserved.</div>
       </div>
-    </footer>
+    </section>
 
-    <script>
-      document.querySelectorAll(".menu-toggle").forEach(function (toggle) {
-        var header = toggle.closest(".nav");
-        if (!header) return;
-        function setOpen(open) {
-          header.classList.toggle("open", open);
-          toggle.setAttribute("aria-expanded", String(open));
-        }
-        toggle.addEventListener("click", function () {
-          setOpen(toggle.getAttribute("aria-expanded") !== "true");
-        });
-        header.querySelectorAll(".links a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            setOpen(false);
-          });
-        });
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape") setOpen(false);
+    <section>
+      <div class="w contact-grid">
+        <div>
+          <span class="eyebrow">CONTACT CODECRUSH HUB</span>
+          <h2>Start with a conversation.</h2>
+          <p class="intro-copy">Share a little about your business and the challenge you're trying to solve. Our team will review your message and get back to you to discuss the next steps.</p>
+
+          <ul class="contact-list">
+            <li class="contact-item contact-item--email">
+              <span class="ico" aria-hidden="true">@</span>
+              <div><b>Email</b><a href="mailto:codecrushhub@gmail.com">Email our team</a></div>
+            </li>
+            <li class="contact-item contact-item--phone">
+              <span class="ico" aria-hidden="true">☎</span>
+              <div><b>Phone</b><a href="tel:+918176060086">Call our team</a></div>
+            </li>
+            <li class="contact-item contact-item--whatsapp">
+              <span class="ico" aria-hidden="true">WA</span>
+              <div><b>WhatsApp</b><a href="https://wa.me/918176060086">Message our team</a></div>
+            </li>
+            <li class="contact-item contact-item--location">
+              <span class="ico" aria-hidden="true">⌖</span>
+              <div><b>Location</b><span>Pune, Maharashtra, India · Working with clients anywhere</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" id="contact-form">
+          <h2>Send us an enquiry</h2>
+          <p class="sub">Tell us what you have in mind. A few details will help us understand how we can assist.</p>
+          <form id="enquiryForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Your name *</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="company">Company name</label>
+                <input id="company" name="company" type="text" placeholder="Your business name" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="email">Work email *</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 ..." autocomplete="tel" />
+              </div>
+              <div class="field full">
+                <label for="service">What can we help you with? *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Free Consultation</option>
+                  <option>Hire Us</option>
+                  <option>Agency / white-label partnership</option>
+                  <option>Zoho CRM implementation or customization</option>
+                  <option>Zoho Books implementation or automation</option>
+                  <option>Zoho Creator / custom application</option>
+                  <option>Zoho HRMS</option>
+                  <option>Zoho Desk</option>
+                  <option>Deluge development</option>
+                  <option>API and third-party integration</option>
+                  <option>Website development</option>
+                  <option>Other business automation requirement</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="message">Tell us about your requirement *</label>
+                <textarea id="message" name="message" placeholder="What are you trying to achieve? What process or challenge would you like help with?" required></textarea>
+              </div>
+            </div>
+            <button class="btn" type="submit">Send enquiry</button>
+            <p class="form-note">This will open your email app with the enquiry details. Review the message and send it to us from there.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="w">
+        <div class="section-head">
+          <span class="eyebrow">WHAT HAPPENS NEXT</span>
+          <h2>A straightforward way to get started.</h2>
+          <p>We focus on understanding the business first, so the solution fits the way your team actually works.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><small>01 / DISCOVER</small><h3>We understand your needs</h3><p>We review your current process, tools and the outcome you want to achieve.</p></article>
+          <article class="step"><small>02 / RECOMMEND</small><h3>We suggest a practical approach</h3><p>We outline the right Zoho apps, integrations or website solution for your requirements.</p></article>
+          <article class="step"><small>03 / DELIVER</small><h3>We build and support</h3><p>Once aligned, we implement, test and help your team get comfortable with the solution.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="w">
+        <div class="cta-band">
+          <div><h2>Have a project in mind?</h2><p>Let's discuss how CodeCrush Hub can help your business work smarter.</p></div>
+          <a class="btn" href="mailto:codecrushhub@gmail.com?subject=Enquiry%20for%20CodeCrush%20Hub">Email our team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <div class="footer-promo">
+        <div class="footer-promo-copy">
+          <span class="footer-promo-kicker">LET'S BUILD SOMETHING BETTER</span>
+          <h2>Need a hand with your next project?</h2>
+          <p>Talk to our team about Zoho, automation, or your website.</p>
+        </div>
+        <a class="footer-promo-link" href="contact.html#contact-form" data-open-booking>Start a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cols">
+        <div>
+          <a class="brand" href="../index.html"><span class="brand-mark">C</span><span>CodeCrush <b>Hub</b></span></a>
+          <p>Zoho Solutions <b>|</b> Website Development </p>
+        </div>
+        <div><h4>Services</h4><a href="../index.html#services">Zoho implementation</a><a href="../index.html#services">Automation</a><a href="../index.html#services">Website building</a><a href="../index.html#services">Training & support</a></div>
+        <div><h4>Explore</h4><a href="../index.html#solutions">Solutions</a><a href="../index.html#industries">Industries</a><a href="../index.html#process">Our process</a><a href="about.html">About us</a></div>
+        <div class="footer-contact"><h4>Contact</h4><a href="mailto:codecrushhub@gmail.com">Email our team</a><a href="tel:+918176060086">Call our team</a><a href="https://wa.me/918176060086">WhatsApp our team</a><span>Pune, India</span></div>
+      </div>
+      <div class="copy">© 2026 CodeCrush Hub. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Mobile menu ===== */
+    document.querySelectorAll(".menu-toggle").forEach(function (toggle) {
+      var header = toggle.closest(".nav");
+      if (!header) return;
+      function setOpen(open) {
+        header.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      header.querySelectorAll(".links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setOpen(false);
         });
       });
-      document
-        .getElementById("enquiryForm")
-        .addEventListener("submit", function (event) {
-          event.preventDefault();
-          const data = new FormData(this);
-          const subject = encodeURIComponent(
-            "Website enquiry - " + data.get("service"),
-          );
-          const body = encodeURIComponent(
-            "Name: " +
-              data.get("name") +
-              "\n" +
-              "Company: " +
-              (data.get("company") || "Not provided") +
-              "\n" +
-              "Email: " +
-              data.get("email") +
-              "\n" +
-              "Phone: " +
-              (data.get("phone") || "Not provided") +
-              "\n" +
-              "Service: " +
-              data.get("service") +
-              "\n\n" +
-              "Requirement:\n" +
-              data.get("message"),
-          );
-          window.location.href =
-            "mailto:codecrushhub@gmail.com?subject=" +
-            subject +
-            "&body=" +
-            body;
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setOpen(false);
+      });
+    });
+
+    /* ===== Direct-contact dialog (no longer opens automatically) ===== */
+    const directContactDialog = document.getElementById("directContactDialog");
+    directContactDialog.querySelector(".contact-dialog-close").addEventListener("click", function () {
+      directContactDialog.close();
+    });
+    directContactDialog.addEventListener("click", function (event) {
+      if (event.target === directContactDialog) directContactDialog.close();
+    });
+
+    /* ===== Booking dialog ===== */
+    // 👉 Paste your Google Apps Script Web app URL here (ends with /exec)
+    const BOOKING_URL = "https://script.google.com/macros/s/AKfycby-in8pOwIQeDEngbPGvSFX23TbANMaCr6x_t1SvDPUQhfWqEQdUzrjn_y2h0ofCQPdNg/exec";
+
+    const bookingDialog = document.getElementById("bookingDialog");
+    const bookingForm = document.getElementById("bookingForm");
+    const bkStatus = document.getElementById("bk-status");
+    const bkSubmit = document.getElementById("bk-submit");
+    const bkStart = document.getElementById("bk-start");
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setStatus(html, type) {
+      bkStatus.className = "bk-status" + (type ? " " + type : "");
+      bkStatus.innerHTML = html;
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function openBooking() {
+      if (directContactDialog.open) directContactDialog.close();
+      var local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+      bkStart.min = local.toISOString().slice(0, 16); // block past times
+      document.getElementById("bk-tz").textContent =
+        "Your time zone: " + Intl.DateTimeFormat().resolvedOptions().timeZone;
+      setStatus("", "");
+      if (!bookingDialog.open) bookingDialog.showModal();
+    }
+
+    document.querySelectorAll("[data-open-booking]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        openBooking();
+      });
+    });
+    bookingDialog.querySelector("[data-close-booking]").addEventListener("click", function () {
+      bookingDialog.close();
+    });
+    bookingDialog.addEventListener("click", function (e) {
+      if (e.target === bookingDialog) bookingDialog.close();
+    });
+
+    bookingForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const f = new FormData(bookingForm);
+
+      const name = String(f.get("name") || "").trim();
+      const email = String(f.get("email") || "").trim();
+      const purpose = String(f.get("purpose") || "").trim();
+      const startVal = f.get("start");
+      const cc = String(f.get("cc") || "").split(/[,;\s]+/).filter(Boolean);
+
+      if (!name || !email || !startVal || !purpose) {
+        return setStatus("Please fill in all required fields.", "err");
+      }
+      if (!EMAIL_RE.test(email)) {
+        return setStatus("Please enter a valid email address.", "err");
+      }
+      const badCc = cc.filter(function (x) { return !EMAIL_RE.test(x); });
+      if (badCc.length) {
+        return setStatus("Invalid CC email: " + escapeHtml(badCc[0]), "err");
+      }
+      const start = new Date(startVal);
+      if (isNaN(start) || start < new Date()) {
+        return setStatus("Please choose a future date and time.", "err");
+      }
+      if (BOOKING_URL.indexOf("PASTE_") === 0) {
+        return setStatus("Booking isn't connected yet. Please email codecrushhub@gmail.com.", "err");
+      }
+
+      const payload = {
+        name: name,
+        email: email,
+        start: start.toISOString(),
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        cc: cc,
+        provider: f.get("provider"),
+        purpose: purpose,
+        website: f.get("website") // honeypot
+      };
+
+      bkSubmit.disabled = true;
+      setStatus("Booking your slot…", "");
+      try {
+        const res = await fetch(BOOKING_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight
+          body: JSON.stringify(payload)
         });
-    </script>
-  </body>
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Something went wrong.");
+        const meetLink =
+          typeof data.meetLink === "string" && data.meetLink.startsWith("https://meet.google.com/")
+            ? ' <a href="' + encodeURI(data.meetLink) + '" target="_blank" rel="noopener">Open Meet link</a>'
+            : "";
+        const emailSent = Array.isArray(data.emailSent) ? data.emailSent : null;
+        const emailFailures = Array.isArray(data.emailFailures) ? data.emailFailures : [];
+        let confirmation;
+        if (emailSent === null || (!emailSent.length && !emailFailures.length)) {
+          confirmation = "✅ Meeting booked successfully. Your Google Calendar event is confirmed.";
+        } else if (emailFailures.length) {
+          confirmation = "✅ Meeting booked. Calendar invitations were requested, but the meeting-details email could not be sent to: " +
+            emailFailures.map(escapeHtml).join(", ") + ". Please contact CodeCrush Hub to confirm delivery.";
+        } else {
+          confirmation = "✅ Meeting booked. Calendar invitations and meeting details were emailed to all participants.";
+        }
+        setStatus(
+          confirmation + meetLink,
+          emailFailures.length ? "err" : "ok"
+        );
+        bookingForm.reset();
+      } catch (err) {
+        setStatus("❌ " + escapeHtml(err.message) + " You can also email codecrushhub@gmail.com.", "err");
+      } finally {
+        bkSubmit.disabled = false;
+      }
+    });
+
+    /* ===== Enquiry form (opens email app) ===== */
+    document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Website enquiry - " + data.get("service"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\n" +
+        "Company: " + (data.get("company") || "Not provided") + "\n" +
+        "Email: " + data.get("email") + "\n" +
+        "Phone: " + (data.get("phone") || "Not provided") + "\n" +
+        "Service: " + data.get("service") + "\n\n" +
+        "Requirement:\n" + data.get("message")
+      );
+      window.location.href = "mailto:codecrushhub@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
 </html>

@@ -1,0 +1,117 @@
+.contact-dialog {
+  width: min(92vw, 540px);
+  max-width: 540px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 28px 80px rgba(7, 13, 46, 0.3);
+}
+.contact-dialog::backdrop {
+  background: rgba(7, 13, 46, 0.62);
+  backdrop-filter: blur(3px);
+}
+.contact-dialog-content {
+  position: relative;
+  padding: clamp(24px, 5vw, 38px);
+}
+.contact-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.contact-dialog .eyebrow {
+  margin: 0 42px 14px 0;
+}
+.contact-dialog h2 {
+  padding-right: 16px;
+  font-size: clamp(1.65rem, 5vw, 2.1rem);
+}
+.contact-dialog-description {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.booking-form {
+  margin-top: 22px;
+}
+.booking-form .field {
+  margin-bottom: 14px;
+}
+.booking-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  outline: 2px solid var(--cyan);
+  border-color: var(--cyan);
+}
+.booking-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.booking-form .field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.booking-form .btn {
+  width: 100%;
+  margin-top: 4px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.bk-status {
+  min-height: 1.4em;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.bk-status.ok {
+  color: #087c38;
+}
+.bk-status.err {
+  color: #b42318;
+}
+.bk-status a {
+  color: var(--blue);
+  text-decoration: underline;
+}
